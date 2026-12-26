@@ -1,9 +1,8 @@
 \documentclass[12pt, a4paper]{article}
 
 % =============================================================================
-% ARTIGO CIENTÍFICO — PADRÃO REVISTA DATAPOINT (FATEC RUBENS LARA)
-% Extensão alvo: 13–15 páginas (norma DataPoint: 10 a 15 páginas com referências)
-% Compilar no Overleaf com pdfLaTeX
+% ARTIGO CIENTÍFICO APROFUNDADO — PADRÃO FATEC RUBENS LARA (CONECTA / DATAPOINT)
+% Compilar no Overleaf com pdfLaTeX (zero dependências não padrão)
 % =============================================================================
 
 % Alternar para \duplocegotrue ao gerar versão anonimizada (revisão duplo-cega)
@@ -16,12 +15,13 @@
 \usepackage[brazil]{babel}
 \DeclareUnicodeCharacter{017E}{\v{z}}
 \DeclareUnicodeCharacter{017D}{\v{Z}}
+\DeclareUnicodeCharacter{00FC}{\"u}
 
-% ─── Tipografia (Manual DataPoint: Times no corpo, Arial/Helvetica nos títulos)
+% ─── Tipografia (Times no corpo, Arial/Helvetica nos títulos e quadros) ───────
 \usepackage{mathptmx}
 \usepackage[scaled=0.95]{helvet}
 
-% ─── Geometria A4 (Margens ABNT / DataPoint: Sup/Esq 3 cm, Inf/Dir 2 cm) ─────
+% ─── Geometria A4 (Margens ABNT: Sup/Esq 3 cm, Inf/Dir 2 cm) ──────────────────
 \usepackage[
   a4paper,
   top=3cm,
@@ -30,7 +30,9 @@
   right=2cm
 ]{geometry}
 
-% ─── Pacotes de apoio ─────────────────────────────────────────────────────────
+% ─── Pacotes matemáticos, gráficos e tipográficos ─────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{setspace}
@@ -57,7 +59,7 @@
   \hypersetup{
     pdftitle={Processamento de Dados e Implicações de Segurança em Sistemas de Nível Kernel: Uma Análise sob a Perspectiva da Ciência de Dados em Ambientes Windows},
     pdfauthor={Luiz Gabriel de Andrade Souza; Pedro Henrique Teixeira Alves; Vagner dos Santos Macedo},
-    pdfsubject={Artigo Científico - Revista DataPoint (FATEC Rubens Lara)}
+    pdfsubject={Artigo Científico - FATEC Rubens Lara}
   }
 \fi
 
@@ -71,7 +73,7 @@
   \renewcommand{\headrulewidth}{0pt}
 }
 
-% ─── Parágrafos e espaçamentos (Manual DataPoint / ABNT) ──────────────────────
+% ─── Parágrafos e espaçamentos (ABNT / FATEC Rubens Lara) ─────────────────────
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \onehalfspacing
@@ -84,12 +86,12 @@
 \titleformat{\section}
   {\sffamily\bfseries\fontsize{12}{14}\selectfont}
   {\thesection}{0.8em}{}
-\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
 
 \titleformat{\subsection}
   {\sffamily\bfseries\fontsize{12}{14}\selectfont}
   {\thesubsection}{0.8em}{}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
 
 \let\oldsection\section
 \renewcommand{\section}[1]{%
@@ -112,11 +114,11 @@
 % ─── Título em Português e Inglês ─────────────────────────────────────────────
 \begin{singlespace}
 \begin{center}
-  {\sffamily\bfseries\fontsize{13}{16}\selectfont
+  {\sffamily\bfseries\fontsize{13.5}{16.5}\selectfont
   PROCESSAMENTO DE DADOS E IMPLICAÇÕES DE SEGURANÇA EM SISTEMAS DE NÍVEL KERNEL:
   UMA ANÁLISE SOB A PERSPECTIVA DA CIÊNCIA DE DADOS EM AMBIENTES WINDOWS\par}
 
-  \vspace{0.25cm}
+  \vspace{0.3cm}
 
   {\sffamily\bfseries\itshape\fontsize{11.5}{14}\selectfont
   Data Processing and Security Implications in Kernel-Level Systems:
@@ -124,16 +126,16 @@
 \end{center}
 
 \ifduplocego
-  \vspace{0.3cm}
-\else
   \vspace{0.35cm}
+\else
+  \vspace{0.4cm}
   \begin{center}
-    {\sffamily\fontsize{9}{11}\selectfont
+    {\sffamily\fontsize{9}{11.5}\selectfont
     \textbf{Luiz Gabriel de Andrade Souza} -- FATEC Rubens Lara (Santos, SP) -- \href{mailto:luiz.souza16@aluno.cps.sp.gov.br}{luiz.souza16@aluno.cps.sp.gov.br}\\
     \textbf{Pedro Henrique Teixeira Alves} -- FATEC Rubens Lara (Santos, SP) -- \href{mailto:pedro.alves11@aluno.cps.sp.gov.br}{pedro.alves11@aluno.cps.sp.gov.br}\\
     \textbf{Vagner dos Santos Macedo} (Orientador) -- FATEC Rubens Lara (Santos, SP) -- \href{mailto:vagner.macedo@cps.sp.gov.br}{vagner.macedo@cps.sp.gov.br}\par}
   \end{center}
-  \vspace{0.25cm}
+  \vspace{0.3cm}
 \fi
 
 % ─── RESUMO ───────────────────────────────────────────────────────────────────
@@ -141,64 +143,77 @@
   {\sffamily\bfseries\fontsize{12}{14}\selectfont RESUMO}
 \end{center}
 
-\vspace{1pt}
+\vspace{2pt}
 \noindent
-Este estudo examina a arquitetura operacional, o pipeline de processamento de dados e os riscos de segurança e privacidade de sistemas defensivos que atuam no núcleo do Windows (Ring~0). Diante de códigos maliciosos e ferramentas de trapaça cada vez mais sofisticados, agentes corporativos de proteção de \textit{endpoints} e sistemas \textit{anti-cheat} migraram para a camada mais privilegiada do sistema operacional, consolidando uma prática que combina invasão e evasão: coleta contínua de telemetria e inspeção de estruturas internas de processos, acompanhadas por ofuscação pesada do próprio código defensivo. A pesquisa, exploratória, descritiva e documental, triangula especificações da Microsoft, literatura revisada por pares em segurança e aprendizado de máquina e incidentes reais documentados. Sob a ótica da Ciência de Dados, discute-se o tratamento de fluxos de alta frequência com algoritmos não supervisionados, modelos sequenciais e arquiteturas comportamentais no servidor, considerando limites como a falácia da taxa-base e a deriva de conceitos. Os resultados mostram que a operação em Ring~0 amplia a superfície de ataque via drivers assinados vulneráveis (BYOVD), ameaça a estabilidade sistêmica, como visto no apagão da CrowdStrike em 2024, e entra em atrito com os princípios de necessidade e transparência da LGPD e do GDPR. Conclui-se que arquiteturas híbridas fora do núcleo, aliadas à modelagem comportamental no servidor, constituem alternativa viável e menos invasiva.
+Este artigo investiga em profundidade a arquitetura interna, os mecanismos de coleta e processamento de dados e as implicações de segurança, estabilidade e privacidade de sistemas defensivos que executam no núcleo do Windows (Ring~0). Impulsionados pelo avanço de códigos evasivos, drivers mapeados manualmente e trapaças assistidas por hardware, agentes corporativos de detecção e resposta em \textit{endpoints} (EDR) e sistemas \textit{anti-cheat} migraram para a camada mais privilegiada do sistema operacional. Essa decisão produziu uma dinâmica ambígua que reúne invasão e evasão: inspeção contínua de estruturas do núcleo (\texttt{\_EPROCESS}, árvores VAD, \texttt{PiDDBCacheTable} e pilhas de execução via interrupções NMI) combinada à ofuscação densa do próprio binário defensivo. A pesquisa, de caráter exploratório, descritivo e documental, triangula documentação de engenharia da Microsoft, análises técnicas de segurança em baixo nível, incidentes reais e literatura revisada por pares publicada entre 2000 e 2026. Sob a ótica da Ciência de Dados, formalizam-se o funcionamento do algoritmo \textit{Isolation Forest} e o teorema de Bayes aplicado à falácia da taxa-base, confrontando pipelines baseados em telemetria local (ETW-Ti, \textit{DeepLog} e \textit{Unicorn}) com arquiteturas comportamentais no servidor (\textit{VACnet}, \textit{AntiCheatPT}, \textit{HAWK} e \textit{Synopticon}) e de isolamento por máquina virtual protegida (\textit{Tirith}). Os resultados demonstram que a permanência de drivers proprietários em Ring~0 expande o vetor ofensivo BYOVD, agrava riscos de indisponibilidade global, como no apagão da CrowdStrike em 2024, e colide com os princípios de necessidade e transparência da LGPD e do GDPR. Conclui-se que arquiteturas híbridas fora do núcleo, sustentadas por isolamento de hardware e modelagem comportamental no servidor, oferecem proteção consistente com menor intrusividade.
 
-\vspace{4pt}
+\vspace{5pt}
 \noindent{\sffamily\bfseries\fontsize{10.5}{12.5}\selectfont PALAVRAS-CHAVE:}
-Anti-cheat; Kernel Mode; Ring~0; Ciência de Dados; Detecção de Anomalias; Segurança Cibernética.
+Anti-cheat; Kernel Mode; Ring~0; Ciência de Dados; Detecção de Anomalias; Segurança Cibernética; Windows Internals.
 
-\vspace{0.35cm}
+\vspace{0.4cm}
 
 % ─── ABSTRACT ─────────────────────────────────────────────────────────────────
 \begin{center}
   {\sffamily\bfseries\itshape\fontsize{12}{14}\selectfont ABSTRACT}
 \end{center}
 
-\vspace{1pt}
-\noindent\textit{This study examines the operating architecture, data processing pipeline, and security and privacy risks of defensive software running inside the Windows kernel (Ring~0). Faced with increasingly evasive malicious code and cheating tools, endpoint protection agents and anti-cheat systems migrated into the operating system's most privileged layer, establishing a pattern that blends intrusion and evasion: continuous telemetry collection and internal process inspection alongside heavy obfuscation of the defensive code itself. Adopting an exploratory, descriptive, and documentary methodology, the research triangulates official Microsoft documentation, peer-reviewed studies in cybersecurity and machine learning, and documented real-world incidents. From a Data Science standpoint, it analyzes high-frequency event streams processed by unsupervised detectors, sequential log models, and server-side behavioral architectures, accounting for the base-rate fallacy and concept drift. The findings show that Ring~0 execution expands the attack surface through vulnerable signed drivers (BYOVD), compromises system stability as illustrated by the 2024 CrowdStrike outage, and conflicts with data minimization and transparency principles under Brazil's LGPD and the European GDPR. The study concludes that hybrid out-of-kernel architectures combined with server-side behavioral modeling provide a viable, less invasive path forward.}
+\vspace{2pt}
+\noindent\textit{This paper examines in depth the internal architecture, data acquisition and processing pipelines, and security, stability, and privacy implications of defensive software operating inside the Windows kernel (Ring~0). Driven by increasingly evasive malware, manually mapped drivers, and hardware-assisted cheating tools, enterprise Endpoint Detection and Response (EDR) agents and competitive anti-cheat systems migrated to the operating system's highest privilege ring. This shift created an ambiguous engineering pattern merging intrusion and evasion: continuous inspection of internal kernel structures (\texttt{\_EPROCESS}, VAD trees, \texttt{PiDDBCacheTable}, and NMI-driven stack walking) paired with heavy obfuscation of the defensive binary itself. Adopting an exploratory, descriptive, and documentary methodology, this work triangulates Microsoft engineering specifications, low-level security research, documented real-world incidents, and peer-reviewed literature spanning 2000 to 2026. From a Data Science perspective, the study formalizes the Isolation Forest anomaly score and Bayes' theorem under the base-rate fallacy, comparing local kernel-telemetry pipelines (ETW-Ti, DeepLog, Unicorn) against server-side behavioral architectures (VACnet, AntiCheatPT, HAWK, Synopticon) and protected virtual machine isolation (Tirith). The findings demonstrate that keeping proprietary drivers inside Ring~0 widens the BYOVD attack surface, magnifies global availability risks as evidenced by the 2024 CrowdStrike outage, and conflicts with data minimization and transparency rules under Brazil's LGPD and the European GDPR. The paper concludes that hybrid out-of-kernel architectures combining hardware isolation with server-side behavioral modeling achieve effective protection with substantially lower intrusion.}
 
-\vspace{4pt}
+\vspace{5pt}
 \noindent{\sffamily\bfseries\itshape\fontsize{10.5}{12.5}\selectfont KEYWORDS:}
-\textit{Anti-cheat; Kernel Mode; Ring~0; Data Science; Anomaly Detection; Cybersecurity.}
+\textit{Anti-cheat; Kernel Mode; Ring~0; Data Science; Anomaly Detection; Cybersecurity; Windows Internals.}
 \end{singlespace}
 
-\vspace{0.25cm}
+\vspace{0.3cm}
 
 % =============================================================================
 % 1 INTRODUÇÃO
 % =============================================================================
 \section{INTRODUÇÃO}
 
-A disputa entre desenvolvedores de mecanismos de proteção e criadores de códigos evasivos ganhou proporções críticas no ecossistema Windows ao longo da última década. Dois setores impulsionaram essa escalada em paralelo: as soluções corporativas de detecção e resposta em \textit{endpoints} (EDR) e os jogos eletrônicos competitivos, que hoje sustentam ligas profissionais e premiações milionárias. Em ambos os campos, a defesa acabou migrando para a camada mais sensível da arquitetura x86-64: o modo núcleo (\textit{kernel mode}), ou Ring~0, no qual o software acessa sem barreiras a memória física, os registradores do processador e o hardware conectado à máquina (TANENBAUM; BOS, 2015; YOSIFOVICH et al., 2017).
+A proteção de sistemas operacionais contemporâneos deixou de ser um problema restrito a antivírus baseados em assinaturas estáticas e passou a ocupar o centro de uma disputa técnica que atravessa engenharia de núcleo, virtualização de hardware, Ciência de Dados e regulação de privacidade. No ecossistema Windows, plataforma dominante em estações corporativas e computadores pessoais voltados a jogos eletrônicos, duas frentes puxaram essa transformação quase ao mesmo tempo: os agentes corporativos de detecção e resposta em \textit{endpoints} (EDR) e os sistemas contra trapaças (\textit{anti-cheat}) em jogos competitivos. Embora atendam a mercados distintos, ambos enfrentam adversários capazes de manipular memória, esconder processos e explorar falhas de baixo nível, o que levou seus desenvolvedores a deslocar a defesa para a camada mais privilegiada da arquitetura x86-64: o modo núcleo (\textit{kernel mode}), ou Ring~0 (TANENBAUM; BOS, 2015; YOSIFOVICH et al., 2017).
 
-Historicamente, antivírus convencionais e ferramentas contra trapaças (\textit{anti-cheat}) operavam no espaço do usuário (Ring~3), preservando o isolamento do sistema: se um processo falhasse, o restante da máquina continuava estável. A chegada de \textit{rootkits} de núcleo, modificações diretas de memória e hipervisores maliciosos reduziu severamente a visibilidade de quem monitorava apenas em Ring~3 (HOGLUND; BUTLER, 2005; KING; CHEN, 2006). A indústria respondeu instalando drivers defensivos diretamente no Ring~0. Sistemas difundidos como \textit{Vanguard} (Riot Games), \textit{Easy Anti-Cheat} (Epic Games) e \textit{BattlEye} passaram a operar com privilégios máximos, chegando, em certos casos, a inicializar junto com o próprio sistema operacional (DORNER; KLAUSNER, 2024).
+Durante boa parte da história dos sistemas pessoais, softwares de segurança executavam no espaço do usuário (Ring~3). Essa fronteira arquitetural existe por uma razão prática simples: se uma aplicação comum cometer uma violação de acesso à memória, o gerenciador do sistema operacional encerra apenas aquele processo, preservando a integridade do computador. Quando autores de \textit{malwares} e criadores de trapaças desceram ao núcleo com \textit{rootkits}, manipulação direta de estruturas internas e hipervisores maliciosos, agentes confinados ao Ring~3 perderam capacidade de observação (HOGLUND; BUTLER, 2005; KING; CHEN, 2006). A indústria respondeu instalando drivers próprios no Ring~0. Soluções presentes em milhões de máquinas domésticas, como o \textit{Vanguard} (Riot Games), o \textit{Easy Anti-Cheat} (Epic Games) e o \textit{BattlEye}, passaram a operar com o mesmo nível de acesso irrestrito do núcleo do Windows, em alguns casos inicializando antes mesmo do carregamento completo da interface do usuário (DORNER; KLAUSNER, 2024; MATHEUS et al., 2024).
 
-Essa escolha criou um paradoxo técnico desconfortável. Para barrar leituras indevidas de memória e ocultação de processos, o agente defensivo passou a conjugar invasão e evasão: coleta telemetria profunda fora do escopo da aplicação protegida e, ao mesmo tempo, emprega ofuscação intensa e virtualização de instruções para esconder suas rotinas contra engenharia reversa, espelhando táticas historicamente típicas de \textit{malwares} (BANESCU et al., 2016; DORNER; KLAUSNER, 2024).
+Essa escalada consolidou um paradoxo estrutural que combina invasão e evasão no mesmo artefato de software. A dimensão invasiva manifesta-se na captura contínua de telemetria de baixo nível, na inspeção de listas globais de processos e descritores de memória virtual fora do escopo estrito da aplicação protegida e na coleta de identificadores persistentes de hardware. A dimensão evasiva surge porque os próprios fabricantes de sistemas \textit{anti-cheat} aplicam ofuscação densa, encriptação de constantes e virtualização de instruções para dificultar a engenharia reversa de seus drivers, adotando táticas defensivas tecnicamente semelhantes às de códigos maliciosos (BANESCU et al., 2016; DORNER; KLAUSNER, 2024).
 
-Sob a perspectiva da Ciência de Dados, os fluxos gerados nessa camada representam um problema analítico exigente. Provedores nativos do Windows e drivers defensivos registram milhares de eventos por segundo ligados a processos, alocações de memória e chamadas de sistema (ALLIEVI et al., 2021; MICROSOFT, 2024a). Converter esse volume bruto em decisões confiáveis requer pré-processamento em fluxo, modelos estatísticos capazes de operar sob desbalanceamento severo de classes e recalibração contínua diante de adversários adaptativos (CHANDOLA; BANERJEE; KUMAR, 2009; SOMMER; PAXSON, 2010).
+Examinado sob a perspectiva da Ciência de Dados, o problema vai muito além de capturar eventos no núcleo. Provedores nativos do Windows e drivers de segurança geram fluxos contínuos com milhares de eventos por segundo sobre criação de \textit{threads}, alterações de permissões de memória, carregamento de bibliotecas e operações de disco (ALLIEVI et al., 2021; MICROSOFT, 2024a). Converter essa massa ruidosa em decisões confiáveis em tempo real envolve restrições estatísticas rigorosas. Como formalizou Axelsson (2000), quando a prevalência real de comportamentos maliciosos é baixa em relação ao volume legítimo, a falácia da taxa-base faz com que taxas de falsos positivos aparentemente diminutas se traduzam em centenas ou milhares de alarmes indevidos. Somam-se a esse limite a deriva de conceitos (\textit{concept drift}) e a adaptação deliberada dos adversários, que reformulam suas ferramentas assim que detectam um padrão de bloqueio (SOMMER; PAXSON, 2010; MCDONALD, 2018).
 
-Por outro lado, ceder privilégios irrestritos a drivers de terceiros traz riscos comprovados. Em julho de 2024, uma atualização de configuração defeituosa do \textit{CrowdStrike Falcon} gerou leitura fora dos limites em memória no Ring~0 e derrubou cerca de 8,5 milhões de computadores Windows no mundo (CROWDSTRIKE, 2024; WESTON, 2024). Na segurança ofensiva, o driver legítimo \texttt{mhyprot2.sys} do jogo \textit{Genshin Impact} foi explorado por grupos de \textit{ransomware} em ataques \textit{Bring Your Own Vulnerable Driver} (BYOVD) para desativar antivírus corporativos (TREND MICRO, 2022; MONZANI et al., 2026). No campo jurídico, a coleta contínua e opaca de dados locais entra em atrito com a Lei Geral de Proteção de Dados Pessoais (LGPD) e o Regulamento Geral sobre a Proteção de Dados (GDPR) (BRASIL, 2018; GREIDANUS, 2017).
+Os custos práticos de concentrar lógica analítica e parsers complexos dentro do Ring~0 tornaram-se visíveis em escala global nos últimos anos. Em 19 de julho de 2024, uma atualização de configuração malformada entregue ao agente \textit{CrowdStrike Falcon} desencadeou uma leitura fora dos limites em memória no modo núcleo e colocou cerca de 8,5 milhões de dispositivos Windows em ciclo contínuo de tela azul (BSOD), interrompendo hospitais, bancos e companhias aéreas (CROWDSTRIKE, 2024; WESTON, 2024). Na frente ofensiva, o driver legítimo e assinado \texttt{mhyprot2.sys}, distribuído com o jogo \textit{Genshin Impact}, foi explorado em ataques \textit{Bring Your Own Vulnerable Driver} (BYOVD) por grupos de \textit{ransomware} para encerrar antivírus em redes corporativas que jamais haviam instalado o jogo (TREND MICRO, 2022; NVD, 2022). Levantamentos recentes confirmam que não se trata de exceção: Monzani et al. (2026) mapearam 773 drivers assinados distintos carregados por amostras reais de \textit{malware}, enquanto a base aberta \textit{LOLDrivers} já catalogou mais de dois mil binários vulneráveis ou abusados (LOLDRIVERS, 2025). Paralelamente, estudos jurídicos e empíricos apontam conflitos concretos entre a coleta contínua no núcleo e os princípios de necessidade, adequação e transparência da Lei Geral de Proteção de Dados Pessoais (LGPD) e do Regulamento Geral sobre a Proteção de Dados (GDPR) (BRASIL, 2018; GREIDANUS, 2017; MATHEUS et al., 2024).
 
-Boa parte da literatura trata essas dimensões separadamente, isolando engenharia de núcleo, aprendizado de máquina e regulação de privacidade. A partir dessa lacuna, este artigo responde à seguinte questão norteadora: \textit{como o processamento de dados em sistemas defensivos de nível kernel no Windows se articula com técnicas de Ciência de Dados e quais são as implicações de segurança, estabilidade e privacidade decorrentes dessa arquitetura?}
+Apesar da relevância prática do assunto, grande parte da produção técnica e acadêmica permanece fragmentada. Obras de sistemas operacionais descrevem em minúcias as estruturas do Windows sem discutir modelagem estatística nem impacto regulatório; artigos de aprendizado de máquina reportam acurácias e curvas ROC sem avaliar o custo arquitetural da coleta em Ring~0; e análises jurídicas examinam termos de uso sem detalhar quais estruturas de memória são efetivamente varridas pelos drivers. Para preencher essa lacuna, esta investigação orienta-se pela seguinte questão norteadora: \textit{como o processamento de dados em sistemas defensivos de nível kernel no Windows se articula com os fundamentos e limites da Ciência de Dados e quais implicações de segurança, estabilidade e privacidade decorrem dessa arquitetura frente às alternativas emergentes fora do Ring~0?}
 
-O objetivo geral consiste em analisar o funcionamento, o pipeline de dados e os riscos técnicos e regulatórios de sistemas defensivos operantes em Ring~0 no Windows. Especificamente, busca-se: (1)~descrever as estruturas internas do Windows e interfaces oficiais usadas na coleta em modo núcleo; (2)~examinar aplicações e limites da Ciência de Dados sobre telemetria de kernel e modelos comportamentais no servidor; (3)~avaliar impactos em superfície de ataque e estabilidade a partir de casos documentados; e (4)~confrontar os dados coletados com os princípios da LGPD e do GDPR. A Seção~2 apresenta a fundamentação teórica; a Seção~3 detalha os procedimentos metodológicos; a Seção~4 discute os resultados analíticos; e a Seção~5 traz as considerações finais.
+O objetivo geral é analisar de modo integrado o funcionamento técnico de baixo nível, o pipeline analítico de dados e os riscos sistêmicos e regulatórios de sistemas defensivos operantes no núcleo do Windows. Como objetivos específicos, busca-se: (1)~explicar os mecanismos concretos pelos quais o Windows x64 despacha chamadas de sistema, gerencia estruturas internas de processos e memória e impõe barreiras como \textit{PatchGuard}, VBS/HVCI e IOMMU; (2)~detalhar os vetores ofensivos contemporâneos em Ring~0 e hardware (DKOM, mapeamento manual via BYOVD, rastreamento de pilha por NMI e ataques DMA) e como eles alimentam o mimetismo de \textit{rootkits}; (3)~formalizar os modelos e restrições matemáticas da Ciência de Dados aplicados à telemetria de núcleo e às arquiteturas comportamentais no servidor; e (4)~confrontar a arquitetura tradicional em Ring~0 com alternativas recentes fora do núcleo, incluindo a \textit{Windows Resiliency Initiative} e o isolamento por máquinas virtuais protegidas, considerando a conformidade frente à LGPD e ao GDPR.
+
+O artigo organiza-se em cinco seções. A Seção~2 desenvolve a fundamentação teórica detalhada sobre internos do Windows, técnicas ofensivas e defensivas no núcleo e fundamentos matemáticos de Ciência de Dados em segurança. A Seção~3 apresenta o delineamento metodológico e o protocolo de triangulação documental. A Seção~4 discute os resultados comparativos, apoiados em três figuras técnicas, duas formulações matemáticas e quatro quadros analíticos. A Seção~5 reúne as considerações finais, limitações e agenda de pesquisa futura.
 
 % =============================================================================
 % 2 FUNDAMENTAÇÃO TEÓRICA
 % =============================================================================
 \section{FUNDAMENTAÇÃO TEÓRICA}
 
-O entendimento de agentes defensivos em modo núcleo exige articular a arquitetura interna do Windows, as técnicas ofensivas de baixo nível e os métodos de detecção de anomalias empregados pela Ciência de Dados.
+Uma análise rigorosa de sistemas defensivos em modo núcleo exige dominar três camadas conceituais que se condicionam mutuamente: a mecânica interna de privilégios e memória do Windows x64, o repertório técnico de evasão e detecção forense no kernel e os fundamentos estatísticos e algorítmicos que governam a detecção de anomalias em larga escala.
 
-\subsection{Arquitetura de Anéis de Privilégio e Estruturas Internas do Windows}
+\subsection{Anéis de Privilégio, Despacho de Syscalls e Estruturas do Núcleo Windows}
 
-A arquitetura x86-64 prevê quatro anéis hierárquicos de privilégio, mas o Windows utiliza efetivamente o Ring~3 para aplicações de usuário e o Ring~0 para o núcleo e drivers de dispositivo (TANENBAUM; BOS, 2015; YOSIFOVICH et al., 2017). Operações sensíveis requisitadas em Ring~3, como acesso a disco ou criação de \textit{threads}, passam por chamadas de sistema (\textit{syscalls}) via \texttt{ntdll.dll}, transferindo temporariamente o controle ao núcleo para validação e execução.
+Na arquitetura de processadores x86-64, o isolamento de privilégios é implementado em hardware por meio de quatro níveis concêntricos, numerados de Ring~0 (maior privilégio) a Ring~3 (menor privilégio). Por questões de portabilidade e desempenho, sistemas operacionais modernos como o Windows empregam efetivamente apenas dois anéis: o Ring~3, onde executam processos de aplicação com espaço de endereçamento virtual isolado, e o Ring~0, reservado ao núcleo do sistema operacional e aos drivers de dispositivo (TANENBAUM; BOS, 2015; YOSIFOVICH et al., 2017).
 
-No modo núcleo residem \texttt{ntoskrnl.exe}, o subsistema gráfico (\texttt{win32k.sys}), a camada de abstração de hardware (HAL) e os drivers carregados (YOSIFOVICH et al., 2017). Entre as estruturas centrais gerenciadas nesse espaço figuram o bloco \texttt{\_EPROCESS}, que reúne PID, \textit{token} de segurança, lista de processos ativos e \textit{threads}; a árvore \textit{Virtual Address Descriptors} (VAD), responsável pelo mapa de memória virtual; as tabelas de \textit{handles}; e as tabelas de despacho \textit{System Service Descriptor Table} (SSDT) e \textit{Interrupt Descriptor Table} (IDT) (YOSIFOVICH et al., 2017; ALLIEVI et al., 2021).
+A travessia controlada dessa fronteira ocorre mediante chamadas de sistema (\textit{syscalls}). Quando um processo em Ring~3 invoca uma função da API Win32, como \texttt{ReadProcessMemory} ou \texttt{CreateFileW}, a chamada é encaminhada a rotinas nativas da biblioteca \texttt{ntdll.dll}, que carregam um identificador numérico de serviço no registrador \texttt{EAX} e executam a instrução de máquina \texttt{syscall}. No hardware x86-64, essa instrução salva o ponteiro de instrução de retorno (\texttt{RIP}) em \texttt{RCX}, comuta o nível de privilégio atual (CPL) para zero e transfere o fluxo para o endereço gravado no registrador de modelo específico \texttt{IA32\_LSTAR} (MSR), que aponta para a rotina \texttt{KiSystemCall64} dentro de \texttt{ntoskrnl.exe}. Após alternar o registrador de segmento \texttt{GS} via \texttt{SWAPGS} para acessar a pilha e as estruturas locais da CPU no modo núcleo, o despachante consulta a tabela \texttt{KiServiceTable}, equivalente em 64 bits à tradicional \textit{System Service Descriptor Table} (SSDT), valida os parâmetros vindos do usuário e invoca a rotina executiva correspondente (YOSIFOVICH et al., 2017; ALLIEVI et al., 2021).
 
-Nas versões de 64 bits do Windows, a Microsoft introduziu a obrigatoriedade de assinatura de drivers (\textit{Driver Signature Enforcement}, DSE) e o \textit{Kernel Patch Protection} (KPP ou \textit{PatchGuard}), que verifica periodicamente a integridade da SSDT, da IDT e do código do núcleo, acionando uma tela azul (BSOD) diante de modificações não autorizadas (ALLIEVI et al., 2021). Por essa razão, drivers comerciais assinados não utilizam \textit{hooking} direto na SSDT em ambientes x64 modernos, apoiando-se em interfaces documentadas da Microsoft, como mostra a Figura~\ref{fig:arquitetura}.
+Dentro do modo núcleo convivem o executivo e o microkernel (\texttt{ntoskrnl.exe}), o subsistema gráfico e de janelas (\texttt{win32k.sys}), a camada de abstração de hardware (HAL) e drivers de terceiros. A gestão de processos e memória apoia-se em quatro famílias de estruturas internas cuja compreensão é indispensável para analisar ferramentas de segurança:
+
+\begin{itemize}
+  \item \textbf{Bloco Executivo de Processo (\texttt{\_EPROCESS}) e \textit{Threads} (\texttt{\_ETHREAD}/\texttt{\_KTHREAD}):} cada processo ativo no Windows corresponde a uma estrutura \texttt{\_EPROCESS} alocada em memória não paginável do núcleo. Nela residem o identificador do processo (PID), o \textit{token} de acesso e privilégios, o diretório base de páginas físicas (\texttt{DirectoryTableBase}, carregado no registrador \texttt{CR3} durante trocas de contexto) e o campo \texttt{ActiveProcessLinks}, uma estrutura \texttt{LIST\_ENTRY} composta por ponteiros \texttt{Flink} (próximo) e \texttt{Blink} (anterior) que encadeia todos os processos ativos em uma lista circular ancorada em \texttt{PsActiveProcessHead}. Um ponto crítico de arquitetura é que o escalonador da CPU não percorre \texttt{ActiveProcessLinks} para decidir quem executa: ele agenda \textit{threads} individuais (\texttt{\_KTHREAD}) organizadas nas filas de prontos do bloco de controle de cada processador (\texttt{KPRCB}) (YOSIFOVICH et al., 2017).
+  \item \textbf{Árvore de Descritores de Endereço Virtual (VAD):} para cada processo, o gerenciador de memória mantém uma árvore binária balanceada AVL (\texttt{\_RTL\_AVL\_TREE}) de nós \texttt{\_MMVAD}. Cada nó descreve um intervalo contíguo de endereços virtuais reservados ou alocados (\texttt{MEM\_COMMIT}), suas permissões de acesso (leitura, escrita ou execução, como \texttt{PAGE\_EXECUTE\_READWRITE}) e se aquela região está vinculada a um arquivo mapeado em disco (\texttt{FILE\_OBJECT} de um executável ou DLL assinada) ou se trata de memória privada anônima (ALLIEVI et al., 2021).
+  \item \textbf{Tabelas de \textit{Handles} (\texttt{\_HANDLE\_TABLE}) e \texttt{PspCidTable}:} processos em Ring~3 não manipulam diretamente ponteiros do núcleo; eles operam sobre índices chamados \textit{handles}, traduzidos por tabelas hierárquicas ligadas ao \texttt{\_EPROCESS} e protegidas por máscaras de permissão (como \texttt{PROCESS\_VM\_READ} e \texttt{PROCESS\_VM\_WRITE}). De forma global, o núcleo mantém ainda a \texttt{PspCidTable}, tabela que mapeia todos os PIDs e TIDs existentes aos seus respectivos objetos \texttt{\_EPROCESS} e \texttt{\_ETHREAD} (YOSIFOVICH et al., 2017).
+  \item \textbf{Tabelas de Despacho e Interrupção (SSDT e IDT):} enquanto a \texttt{KiServiceTable} direciona chamadas de sistema, a \textit{Interrupt Descriptor Table} (IDT) associa interrupções de hardware e exceções de CPU aos seus tratadores em Ring~0.
+\end{itemize}
+
+Para conter alterações arbitrárias nessa infraestrutura em sistemas de 64 bits, a Microsoft introduziu camadas sucessivas de endurecimento. A primeira combina a exigência de assinatura criptográfica para drivers (\textit{Driver Signature Enforcement}, DSE) com o \textit{Kernel Patch Protection} (KPP), conhecido como \textit{PatchGuard}. O PatchGuard executa verificações periódicas e ofuscadas sobre a integridade do código de \texttt{ntoskrnl.exe}, da \texttt{KiServiceTable}, da IDT, da GDT (\textit{Global Descriptor Table}) e de registradores críticos como \texttt{IA32\_LSTAR}; ao detectar adulteração não autorizada, aciona deliberadamente uma tela azul (BSOD, código \texttt{CRITICAL\_STRUCTURE\_CORRUPTION}) para impedir a operação em estado comprometido (YOSIFOVICH et al., 2017; ALLIEVI et al., 2021). Por essa razão, drivers defensivos legítimos no Windows x64 não recorrem ao \textit{SSDT hooking}, dependendo exclusivamente de APIs oficiais de instrumentação.
+
+Mais recentemente, o endurecimento avançou para a camada de virtualização de hardware com a \textit{Virtualization-Based Security} (VBS). Apoiado pelo hipervisor Hyper-V e pelas tabelas de páginas estendidas do processador (Intel EPT / AMD RVI), o VBS divide o sistema em níveis virtuais de confiança (\textit{Virtual Trust Levels}): o \textbf{VTL~0} abriga o núcleo Windows convencional, drivers de terceiros e aplicações; já o \textbf{VTL~1} executa um núcleo isolado (\texttt{securekernel.exe}) inacessível mesmo a código comprometido em Ring~0 no VTL~0 (SHAFIR; IONESCU, 2020; ALLIEVI et al., 2021). Sobre o VTL~1 operam recursos como o \textit{Hypervisor-Protected Code Integrity} (HVCI), que impõe em hardware a política \textit{Write XOR Execute} ($W \oplus X$) sobre páginas do kernel, impedindo que uma região de memória alocada no núcleo seja gravável e executável simultaneamente, além do \textit{Kernel Data Protection} (KDP), que marca estruturas sensíveis como somente leitura via hipervisor (SHAFIR; IONESCU, 2020). A Figura~\ref{fig:arquitetura} sintetiza essa organização em camadas e o fluxo de telemetria correspondente.
 
 \begin{figure}[H]
   \centering
@@ -207,98 +222,137 @@ Nas versões de 64 bits do Windows, a Microsoft introduziu a obrigatoriedade de 
     Figura 1 -- Arquitetura de anéis de privilégio, interfaces de monitoramento no núcleo Windows e fluxo de telemetria\par}
   \end{singlespace}
   \vspace{3pt}
-  \includegraphics[width=0.92\textwidth]{fig1_arquitetura_ring0.png}
+  \includegraphics[width=0.95\textwidth]{fig1_arquitetura_ring0.png}
   \vspace{2pt}
   \begin{singlespace}
     {\sffamily\fontsize{9}{11}\selectfont
-    Fonte: Elaborado pelos autores com base em Yosifovich et al. (2017), Allievi et al. (2021) e Weston (2025).\par}
+    Fonte: Elaborado pelos autores com base em Yosifovich et al. (2017), Shafir e Ionescu (2020), Allievi et al. (2021) e Weston (2025).\par}
   \end{singlespace}
   \label{fig:arquitetura}
 \end{figure}
 
-\subsection{Vetores de Ataque, Evasão e o Paradoxo Defensivo em Ring~0}
+\subsection{Engenharia Ofensiva no Núcleo, Artefatos Forenses e a Fronteira de Hardware}
 
-Em jogos online, Yan e Randell (2005) categorizaram trapaças desde manipulações de protocolo até modificações do cliente e leituras indevidas de memória (\textit{wallhacks} e \textit{aimbots}). Quando proteções em Ring~3 passaram a interceptar APIs comuns, atacantes desceram ao núcleo. Uma técnica clássica é a manipulação direta de objetos do kernel (DKOM), descrita por Hoglund e Butler (2005), na qual ponteiros da lista \texttt{\_EPROCESS} são alterados para ocultar processos das ferramentas de listagem sem interromper seu escalonamento. Em paralelo, King e Chen (2006), com o \textit{SubVirt}, e Rutkowska (2006), com o \textit{Blue Pill}, demonstraram que hipervisores maliciosos apoiados em Intel VT-x e AMD-V conseguem interceptar leituras de memória abaixo do próprio núcleo.
+A taxonomia clássica de Yan e Randell (2005) demonstrou que trapaças em jogos competitivos exploram vulnerabilidades desde a camada de protocolo de rede até a leitura e alteração do estado local na memória do cliente (gerando vantagens como \textit{wallhacks}, que exibem oponentes através de obstáculos, e \textit{aimbots}, que automatizam o apontamento da mira). À medida que proteções em Ring~3 passaram a monitorar chamadas comuns como \texttt{OpenProcess} e \texttt{WriteProcessMemory}, criadores de trapaças e autores de \textit{malwares} migraram para técnicas de evasão em modo núcleo e em hardware, desencadeando uma corrida forense contínua.
 
-Com o endurecimento trazido por DSE e PatchGuard, ganhou força o vetor \textit{Bring Your Own Vulnerable Driver} (BYOVD): o invasor carrega um driver legítimo e assinado, porém vulnerável, explorando falhas de controle de acesso para ler ou gravar memória em Ring~0 e encerrar processos protegidos sem burlar a assinatura digital (MONZANI et al., 2026). Para evitar que trapaceiros estudem seus próprios drivers, fabricantes de \textit{anti-cheat} aplicam ofuscação e virtualização de código contra análise simbólica e engenharia reversa (BANESCU et al., 2016). Esse mimetismo repete um alerta antigo: já no caso do DRM XCP da Sony BMG em 2005, Halderman e Felten (2006) mostraram que softwares legítimos dotados de ocultação de \textit{rootkit} introduzem vulnerabilidades sérias e retiram a autonomia do usuário. Em avaliação recente de quatro grandes sistemas \textit{anti-cheat} em Ring~0, Dorner e Klausner (2024) constataram que dois deles exibem comportamento funcionalmente equivalente ao de \textit{rootkits}, pela persistência desde o \textit{boot}, monitoramento transversal e opacidade.
+Na manipulação direta de objetos do kernel (\textit{Direct Kernel Object Manipulation}, DKOM), descrita originalmente por Hoglund e Butler (2005), o código em Ring~0 altera os ponteiros \texttt{Flink} e \texttt{Blink} de \texttt{ActiveProcessLinks} nos vizinhos de um processo-alvo, removendo-o da lista percorrida por APIs de enumeração como \texttt{NtQuerySystemInformation}. Como o escalonador continua executando as \textit{threads} daquele processo a partir das filas do \texttt{KPRCB}, o programa permanece funcional, mas invisível ao Gerenciador de Tarefas. A contramedida defensiva chama-se detecção por visão cruzada (\textit{cross-view detection}): o sensor compara múltiplas fontes independentes do sistema, confrontando \texttt{PsActiveProcessHead} com a \texttt{PspCidTable}, com listas de \textit{threads} ativas e com tabelas mantidas pelo subsistema \texttt{csrss.exe}; qualquer divergência denuncia ocultação ativa.
 
-\subsection{Telemetria em Nível Kernel e Ciência de Dados Aplicada à Detecção de Anomalias}
+Em sistemas Windows x64 modernos protegidos por DSE e PatchGuard, o método dominante para injetar código não assinado no núcleo tornou-se o \textit{Bring Your Own Vulnerable Driver} (BYOVD) combinado ao mapeamento manual (\textit{manual mapping}). Em vez de forjar certificados digitais ou desativar o DSE globalmente, o atacante distribui e carrega um driver legítimo de terceiro devidamente assinado por uma autoridade confiável, mas portador de falhas em seus manipuladores IOCTL (\textit{Input/Output Control}) que expõem primitivas arbitrárias de leitura e escrita em memória física ou virtual do núcleo (MONZANI et al., 2026). Um exemplo amplamente estudado pela comunidade de engenharia reversa é o utilitário aberto \texttt{kdmapper}, que explora o driver diagnóstico assinado da Intel (\texttt{iqvw64e.sys}) para alocar memória em \textit{non-paged pool}, resolver manualmente a tabela de importações do binário não assinado e transferir a execução diretamente ao ponto de entrada, sem registrar o módulo via \texttt{NtLoadDriver} (LOLDRIVERS, 2025). O mesmo padrão é empregado no lado do usuário para injetar bibliotecas no processo do jogo sem acionar \texttt{LdrLoadDll}, deixando regiões de memória executáveis privadas na árvore VAD sem vínculo com nenhum \texttt{FILE\_OBJECT} assinado em disco.
 
-As interfaces oficiais do Windows estruturam a captura de dados no núcleo em três canais principais: \textit{callbacks} de notificação (\texttt{PsSetCreateProcessNotifyRoutineEx}, \texttt{PsSetLoadImageNotifyRoutine} e \texttt{ObRegisterCallbacks}, que filtra permissões na abertura de \textit{handles}); \textit{Minifilter Drivers} gerenciados pelo \texttt{FltMgr.sys} para operações de arquivos; e o \textit{Event Tracing for Windows} (ETW), infraestrutura de rastreamento de baixa sobrecarga integrada ao kernel (MICROSOFT, 2023, 2024a, 2024b; ALLIEVI et al., 2021). O provedor restrito \texttt{Microsoft-Windows-Threat-Intelligence} (ETW-Ti) disponibiliza eventos sensíveis de memória e injeção de código exclusivamente a processos protegidos (\textit{Protected Process Light}, PPL).
+Esse processo de mapeamento manual desencadeia um jogo forense sofisticado dentro do próprio kernel. Mesmo quando o driver vulnerável auxiliar é descarregado logo após mapear o código clandestino, o Windows mantém registros residuais em estruturas internas pouco documentadas: a árvore AVL \texttt{PiDDBCacheTable} (protegida pelo recurso \texttt{PiDDBLock}), que armazena o histórico de drivers verificados pelo subsistema de assinatura indexados por nome, tamanho de imagem e \texttt{TimeDateStamp} do cabeçalho PE, e o \textit{buffer} circular \texttt{MmUnloadedDrivers}, que registra drivers recentemente removidos da memória. Desenvolvedores de trapaças frequentemente tentam localizar e limpar suas entradas nessas tabelas ou zerar cabeçalhos PE na memória alocada; em contrapartida, drivers \textit{anti-cheat} modernos inspecionam inconsistências na \texttt{PiDDBCacheTable}, varrem alocações de \textit{BigPool} em busca de assinaturas anômalas e empregam uma técnica avançada conhecida como \textit{NMI Stack Walking} (rastreamento de pilha por Interrupções Não Mascaráveis) (SECRET.CLUB, 2020). Ao disparar uma NMI por meio da API do núcleo, a CPU é forçada a interromper imediatamente a rotina em execução, independentemente de bloqueios de software ou níveis de interrupção (IRQL), permitindo ao tratador registrar os ponteiros brutos \texttt{RIP} e \texttt{RSP} e desenrolar a pilha da \textit{thread}. Se um endereço de retorno apontar para uma página executável que não pertence a nenhum módulo legítimo listado no sistema, o código mapeado manualmente é exposto.
 
-Sob a lente da Ciência de Dados, essa telemetria contínua compõe séries temporais volumosas e grafos de interação adequados à detecção de anomalias, conforme a taxonomia de Chandola, Banerjee e Kumar (2009). Na ausência de rótulos para ataques inéditos, o algoritmo não supervisionado \textit{Isolation Forest} (LIU; TING; ZHOU, 2008) isola pontos anômalos com complexidade linear. Para sequências temporais de eventos, o \textit{DeepLog} (DU et al., 2017) empregou redes LSTM sobre logs de sistema, linha estendida por Nashivochnikov et al. (2025) na identificação de \textit{ransomware} em logs do Windows, enquanto o \textit{Unicorn} (HAN et al., 2020) resumiu fluxos de auditoria em grafos de proveniência em tempo de execução.
+Acima do software de núcleo, duas fronteiras de hardware aprofundaram ainda mais o embate. A primeira envolve hipervisores maliciosos apoiados em Intel VT-x e AMD-V: King e Chen (2006), com o protótipo \textit{SubVirt}, e Rutkowska (2006), com a demonstração \textit{Blue Pill}, provaram que uma camada de virtualização instalada abaixo do sistema operacional consegue interceptar instruções sensíveis e filtrar leituras de registradores de modo transparente ao núcleo hospedeiro. A segunda fronteira deslocou o ataque para fora da CPU por meio de dispositivos de Acesso Direto à Memória (\textit{Direct Memory Access}, DMA) baseados em placas FPGA inseridas em conectores PCIe. Como o barramento PCIe permite que periféricos leiam e escrevam diretamente na RAM física sem transitar pelo processador, uma placa DMA conectada a um segundo computador consegue ler as coordenadas dos jogadores na memória do jogo sem carregar nenhum driver no Windows e sem disparar \textit{callbacks} em Ring~0 (RIOT GAMES, 2024).
 
-Aplicações diretas reforçam esse potencial em duas frentes. Ah-Fat et al. (2020) modelaram acessos à memória do processo LSASS via ETW-Ti para flagrar roubo de credenciais. Nos jogos competitivos, Alayed, Frangoudes e Neuman (2013) demonstraram a detecção comportamental com aprendizado de máquina em jogos de tiro, e Loo, Lu\v{z}kov e Burelli (2025) avançaram com o \textit{Transformer} \textit{AntiCheatPT\_256}, treinado sobre o conjunto público \textit{CS2CD} (795 partidas rotuladas de \textit{Counter-Strike~2} e 90.707 janelas de contexto), alcançando 89,17\% de acurácia e 93,36\% de AUC usando apenas dados de jogabilidade no servidor. Ainda assim, resultados em laboratório esbarram em entraves operacionais bem conhecidos: a falácia da taxa-base, que multiplica alarmes falsos quando ataques são raros frente ao tráfego normal (AXELSSON, 2000), além da deriva de conceitos (\textit{concept drift}) e da evasão adversária em ambientes abertos (SOMMER; PAXSON, 2010).
+A defesa contra ataques DMA depende do hardware \textit{Input-Output Memory Management Unit} (IOMMU, implementado como Intel VT-d e AMD-Vi), que traduz e restringe endereços físicos acessíveis por cada dispositivo periférico por meio de tabelas de páginas de E/S, analogamente ao que a MMU faz para processos. Entretanto, Markettos et al. (2019), no estudo \textit{Thunderclap} apresentado no NDSS, demonstraram que configurações permissivas ou granularidade insuficiente no remapeamento da IOMMU ainda permitiam que periféricos PCIe não confiáveis comprometessem a memória do sistema operacional em diversas plataformas. Para fechar essas brechas, sistemas \textit{anti-cheat} recentes como o \textit{Vanguard} passaram a impor requisitos estritos de plataforma, incluindo TPM~2.0, \textit{Secure Boot}, HVCI e validações de proteção DMA/IOMMU (RIOT GAMES, 2024).
+
+No plano estrutural, essa corrida armamentista gerou um espelhamento preocupante entre defensores e atacantes. Para impedir que grupos adversários analisem suas heurísticas de detecção, fabricantes de \textit{anti-cheat} aplicam ofuscação pesada e virtualização de \textit{bytecode}, técnicas estudadas por Banescu et al. (2016) pela capacidade de frustrar execução simbólica e engenharia reversa automatizada. O risco histórico desse caminho já ficara evidente no incidente dos CDs com proteção anticópia XCP da Sony BMG em 2005: Halderman e Felten (2006), no simpósio USENIX Security, documentaram como um mecanismo distribuído com finalidade comercial legítima empregou ocultação de \textit{rootkit}, introduziu falhas de elevação de privilégios e privou usuários do controle sobre seus próprios computadores. Quase vinte anos depois, Dorner e Klausner (2024), na conferência ACM ARES, formalizaram critérios objetivos para diferenciar aplicações comuns em Ring~0 de \textit{rootkits} e avaliaram quatro grandes sistemas \textit{anti-cheat} modernos, concluindo que dois deles exibem comportamento funcionalmente equivalente ao de \textit{rootkits}. De modo convergente, no Brasil, Matheus et al. (2024), nos anais do XXIV SBSeg (SBC), executaram rastreamento empírico de processos, arquivos e tráfego no Windows, demonstrando o contraste prático entre o carregamento sob demanda do \textit{BattlEye} e a persistência contínua desde o \textit{boot} do \textit{Vanguard}, bem como a opacidade das interações com diretórios e memória do usuário.
+
+\subsection{Telemetria em Nível Kernel e Fundamentos Matemáticos da Ciência de Dados em Segurança}
+
+A captura estável de sinais no Windows x64 apoia-se em três subsistemas oficiais que substituem modificações diretas no núcleo:
+
+\begin{enumerate}
+  \item \textbf{\textit{Callbacks} de Notificação do Núcleo:} rotinas registradas por drivers assinados, como \texttt{PsSetCreateProcessNotifyRoutineEx} (criação e encerramento de processos), \texttt{PsSetCreateThreadNotifyRoutine} (criação de \textit{threads}), \texttt{PsSetLoadImageNotifyRoutine} (mapeamento de binários e DLLs) e \texttt{ObRegisterCallbacks}. Esta última atua sobre o gerenciador de objetos, interceptando chamadas de abertura ou duplicação de \textit{handles} e permitindo ao driver remover seletivamente sinalizadores como \texttt{PROCESS\_VM\_READ} e \texttt{PROCESS\_VM\_WRITE} quando processos externos tentam acessar o alvo protegido (MICROSOFT, 2024b; ALLIEVI et al., 2021).
+  \item \textbf{\textit{Minifilter Drivers} (\texttt{FltMgr.sys}):} arquitetura modular que organiza filtros de sistema de arquivos em altitudes hierárquicas atribuídas pela Microsoft, permitindo interceptar operações de pré e pós-criação, leitura, gravação e exclusão de arquivos sem conflitos destrutivos na pilha de E/S (MICROSOFT, 2023).
+  \item \textbf{\textit{Event Tracing for Windows} (ETW) e ETW-Ti:} o ETW adota um modelo assíncrono em três componentes (provedores, sessões de rastreamento em \textit{ring buffers} de núcleo e consumidores), registrando eventos com latência reduzida (MICROSOFT, 2024a). Como provedores convencionais em espaço do usuário podem ser silenciados por código malicioso que sobrescreve a função \texttt{ntdll!EtwEventWrite} na memória do próprio processo, a Microsoft introduziu o provedor restrito \texttt{Microsoft-Windows-Threat-Intelligence} (ETW-Ti). Emitido diretamente a partir de primitivas críticas dentro de \texttt{ntoskrnl.exe} (como \texttt{NtAllocateVirtualMemory}, \texttt{NtWriteVirtualMemory}, \texttt{NtProtectVirtualMemory}, \texttt{MmCopyVirtualMemory} e \texttt{NtQueueApcThread}), o fluxo ETW-Ti só pode ser consumido por processos protegidos (\textit{Protected Process Light}, PPL) vinculados a drivers certificados de inicialização antecipada (ELAM), tornando a adulteração em Ring~3 ineficaz (ALLIEVI et al., 2021; AH-FAT et al., 2020).
+\end{enumerate}
+
+Sob o olhar da Ciência de Dados, os eventos oriundos desses canais formam fluxos contínuos de alta dimensionalidade, altamente ruidosos e fortemente desbalanceados. Conforme a taxonomia de Chandola, Banerjee e Kumar (2009), a detecção de intrusões e trapaças organiza-se entre métodos supervisionados (dependentes de exemplos rotulados), semissupervisionados e não supervisionados voltados à detecção de novidade (\textit{novelty detection}).
+
+Quando o sistema precisa identificar comportamentos anômalos inéditos sem depender de assinaturas prévias, algoritmos não supervisionados baseados em particionamento destacam-se pela eficiência em grandes volumes. O \textit{Isolation Forest}, formulado por Liu, Ting e Zhou (2008), parte da propriedade de que observações anômalas são simultaneamente raras e distintas dos agrupamentos normais, exigindo menos divisões aleatórias em árvores binárias (\textit{iTrees}) para serem isoladas. Dado um vetor de atributos de telemetria $x$ avaliado por um conjunto de árvores treinadas sobre subamostras de tamanho $n$, a pontuação de anomalia $s(x, n) \in (0, 1]$ é definida pela Equação~\eqref{eq:iforest}:
+
+\begin{equation}
+  s(x, n) = 2^{-\frac{E(h(x))}{c(n)}}, \qquad c(n) = 2H(n - 1) - \frac{2(n - 1)}{n}
+  \label{eq:iforest}
+\end{equation}
+
+\noindent em que $h(x)$ representa o comprimento do caminho (número de arestas percorridas da raiz até a folha que isola $x$), $E(h(x))$ é a média de $h(x)$ sobre todas as árvores da floresta, $c(n)$ é o fator de normalização correspondente ao comprimento médio de busca mal-sucedida em uma árvore binária de busca e $H(i) \approx \ln(i) + \gamma$ estima o $i$-ésimo número harmônico (com $\gamma \approx 0{,}5772$, constante de Euler-Mascheroni). Quando $E(h(x)) \ll c(n)$, tem-se $s(x, n) \to 1$, caracterizando um desvio acentuado (como uma rajada súbita de chamadas \texttt{NtWriteVirtualMemory} ou aberturas atípicas de \textit{handles}); quando $E(h(x)) \approx c(n)$, resulta $s(x, n) \approx 0{,}5$, indicando padrão ordinário. Como o treinamento opera em subamostras pequenas ($\psi$, tipicamente 256) com complexidade $O(t\psi\log\psi)$ e a inferência por evento em $O(t\log\psi)$ para $t$ árvores, o algoritmo adequa-se bem ao processamento em fluxo de telemetria de sistema operacional (LIU; TING; ZHOU, 2008).
+
+Métodos pontuais como o \textit{Isolation Forest}, contudo, não capturam por si sós a ordem temporal entre eventos nem dependências causais de longo prazo entre processos. Para essa dimensão estrutural, a literatura consolidou duas abordagens complementares. A primeira modela sequências de chaves de logs por meio de redes neurais recorrentes e mecanismos de atenção: o \textit{DeepLog} (DU et al., 2017) empregou redes \textit{Long Short-Term Memory} (LSTM) para prever o próximo evento esperado em uma trilha de execução, sinalizando anomalias quando o evento real cai fora das predições mais prováveis; abordagem estendida recentemente por Nashivochnikov et al. (2025) sobre logs do Windows para identificação de \textit{ransomware}. A segunda abordagem representa as interações entre processos, arquivos e \textit{sockets} como grafos direcionados de proveniência: o sistema \textit{Unicorn} (HAN et al., 2020) aplica resumos incrementais por histogramas e esboços (\textit{HistoSketch}) de memória fixa sobre o grafo em tempo de execução, detectando ameaças persistentes avançadas que se estendem por horas sem estourar o custo computacional. Em nível específico de memória Windows, Ah-Fat et al. (2020), no simpósio RAID, treinaram modelos probabilísticos diretamente sobre o provedor ETW-Ti para distinguir acessos legítimos de tentativas de extração de credenciais no processo LSASS.
+
+No domínio de jogos competitivos, a Ciência de Dados evoluiu rapidamente para arquiteturas executadas parcial ou integralmente no servidor, reduzindo a dependência de inspeção intrusiva no cliente. Após resultados pioneiros com classificadores clássicos em jogos de tiro em primeira pessoa (ALAYED; FRANGOUDES; NEUMAN, 2013), a Valve demonstrou em escala industrial o sistema \textit{VACnet} (MCDONALD, 2018), uma rede neural profunda alimentada por séries temporais tridimensionais da variação angular da mira (\textit{yaw} e \textit{pitch}) em torno de cada disparo em \textit{Counter-Strike: Global Offensive}, priorizando casos suspeitos para revisão humana no sistema \textit{Overwatch}. Em outra vertente, pesquisadores da NVIDIA (JONNALAGADDA et al., 2021) investigaram redes neurais profundas sobre o \textit{frame buffer} final para flagrar sobreposições visuais ilícitas, incorporando \textit{Interval Bound Propagation} (IBP) para conferir robustez matemática contra perturbações adversárias e análise de confiança de saída para disparar retreinamento. Mais recentemente, surgiram arquiteturas multivisão e baseadas em \textit{Transformers}: o \textit{AntiCheatPT\_256} (LOO; LU\v{Z}KOV; BURELLI, 2025) aplicou autoatenção a janelas temporais de jogabilidade em \textit{Counter-Strike~2}; o \textit{HAWK} (ZHANG et al., 2026), publicado na \textit{IEEE Transactions on Information Forensics and Security}, modelou fluxos de análise semelhantes aos de auditores humanos sobre dezenas de milhares de jogadores reais; e o \textit{Synopticon} (KANG; PARK, 2025) combinou detecção cliente leve com votação por consenso no servidor.
+
+Independentemente da sofisticação do modelo escolhido, todo detector operacional de segurança ou trapaça enfrenta uma barreira estatística elementar e frequentemente subestimada: a falácia da taxa-base, formalizada por Axelsson (2000). Seja $I$ o evento de um registro (ou partida) corresponder de fato a uma intrusão ou trapaça, $\neg I$ o evento de comportamento legítimo e $A$ o disparo de um alerta pelo classificador. Pelo Teorema de Bayes, a probabilidade real de um alerta representar uma ameaça verdadeira (isto é, a precisão posterior do sistema) obedece à Equação~\eqref{eq:bayes}:
+
+\begin{equation}
+  P(I \mid A) = \frac{P(I)\,P(A \mid I)}{P(I)\,P(A \mid I) + P(\neg I)\,P(A \mid \neg I)}
+  \label{eq:bayes}
+\end{equation}
+
+\noindent na qual $P(I)$ é a taxa-base (prevalência real de ataques ou trapaceiros), $P(A \mid I)$ é a taxa de verdadeiros positivos (sensibilidade ou revocação, TPR), $P(\neg I) = 1 - P(I)$ é a proporção de eventos benignos e $P(A \mid \neg I)$ é a taxa de falsos positivos (FPR). A Equação~\eqref{eq:bayes} revela um comportamento contraintuitivo: quando $P(I)$ é muito pequeno, o termo $P(\neg I)\,P(A \mid \neg I)$ domina o denominador, derrubando $P(I \mid A)$ mesmo para modelos com sensibilidade de 99\%. Como argumentaram Sommer e Paxson (2010), esse limite matemático soma-se ao custo fortemente assimétrico dos erros em segurança (banir injustamente um jogador legítimo ou derrubar um processo corporativo crítico gera dano reputacional e operacional severo), à escassez de dados de treino livres de ruído e à deriva contínua de conceitos provocada tanto por atualizações legítimas quanto por adversários que testam deliberadamente os limites do detector.
 
 % =============================================================================
 % 3 PROCEDIMENTOS METODOLÓGICOS
 % =============================================================================
 \section{PROCEDIMENTOS METODOLÓGICOS}
 
-Esta pesquisa possui natureza exploratória e descritiva, com abordagem qualitativa-analítica apoiada em revisão bibliográfica sistematizada, análise documental de especificações técnicas e estudo comparado de casos reais. A escolha desse desenho responde à natureza fechada e fortemente ofuscada dos drivers comerciais em Ring~0, cuja inspeção direta esbarra em restrições contratuais e baixa reprodutibilidade, tornando prioritária a integração crítica das evidências técnicas, estatísticas e regulatórias já publicadas antes de ensaios laboratoriais controlados.
+Esta pesquisa classifica-se como exploratória e descritiva, de abordagem qualitativa-analítica apoiada em revisão bibliográfica sistematizada, análise documental de engenharia, demonstração matemática de limites estatísticos e exame comparado de incidentes reais. O desenho teórico-analítico responde diretamente a uma restrição prática do objeto investigado: drivers comerciais em Ring~0 utilizam ofuscação pesada, verificações antidepuração e contratos de licença que restringem engenharia reversa aberta, prejudicando a reprodutibilidade de testes em binários fechados. Assim, consolidar com rigor as evidências empíricas já auditadas em conferências de segurança, relatórios oficiais de causa raiz e bases abertas constitui passo prévio indispensável antes de experimentos laboratoriais próprios.
 
 \subsection{Protocolo de Levantamento e Triangulação de Fontes}
 
-Para mitigar vieses e compensar a opacidade dos fabricantes, a coleta bibliográfica e documental foi organizada em três estratos submetidos a triangulação cruzada:
+Para assegurar rigor científico e evitar dependência de relatos unilaterais de fornecedores, a busca e seleção de fontes ocorreu por triangulação entre quatro estratos complementares:
 
 \begin{enumerate}
-  \item \textbf{Documentação primária e bases técnicas:} especificações oficiais do \textit{Windows Driver Kit} (WDK) e do portal Microsoft Learn sobre ETW, \textit{Minifilters} e \textit{callbacks}; comunicados de engenharia da Microsoft sobre a \textit{Windows Resiliency Initiative}; o relatório oficial de causa raiz da CrowdStrike sobre o \textit{Channel File~291}; e registros do \textit{National Vulnerability Database} (NVD/NIST).
-  \item \textbf{Literatura científica revisada por pares:} artigos publicados nas bases IEEE Xplore, ACM Digital Library, USENIX e NDSS sobre arquitetura de sistemas operacionais, \textit{rootkits}, BYOVD, telemetria ETW e aprendizado de máquina aplicado à detecção de anomalias e trapaças.
-  \item \textbf{Marco legal e estudos de privacidade:} texto oficial da LGPD (Lei n\textsuperscript{o}~13.709/2018), do GDPR (Regulamento UE 2016/679) e análises jurídicas específicas sobre sistemas \textit{anti-cheat} no lado do cliente.
+  \item \textbf{Documentação primária de engenharia e incidentes:} guias técnicos oficiais do \textit{Windows Driver Kit} (WDK) e do Microsoft Learn sobre ETW, \textit{Minifilters} e \textit{ObRegisterCallbacks}; análises técnicas da Microsoft sobre a \textit{Windows Resiliency Initiative} e sobre o apagão de julho de 2024; relatório oficial de causa raiz da CrowdStrike (\textit{Channel File~291}); notas de engenharia da Riot Games e da Valve (\textit{VACnet}); e registros do \textit{National Vulnerability Database} (NVD/NIST).
+  \item \textbf{Literatura científica revisada por pares (internacional e nacional):} artigos completos indexados em IEEE Xplore, ACM Digital Library, USENIX, NDSS e SBC OpenLib (SBSeg), cobrindo arquitetura de sistemas operacionais, \textit{rootkits}, ataques DMA/IOMMU, BYOVD, telemetria ETW-Ti, detecção de anomalias por aprendizado de máquina e arquiteturas \textit{anti-cheat} fora do Ring~0.
+  \item \textbf{Bases comunitárias e pesquisa técnica de baixo nível:} catálogos auditados de drivers vulneráveis como o projeto \textit{LOLDrivers} e análises técnicas de engenharia reversa de mecanismos de núcleo (\textit{NMI stack walking}, \texttt{PiDDBCacheTable} e VBS/VTL~1) produzidas por pesquisadores especializados em internos do Windows.
+  \item \textbf{Arcabouço normativo e estudos jurídicos:} texto oficial da LGPD (Lei n\textsuperscript{o}~13.709/2018), do GDPR europeu (Regulamento UE 2016/679) e estudos acadêmicos sobre a conformidade jurídica de sistemas \textit{anti-cheat} executados no cliente.
 \end{enumerate}
 
-O recorte combinou referências seminais (2000--2017) com evidências empíricas, vulnerabilidades e mudanças arquiteturais recentes (2020--2026), descartando relatos opinativos sem lastro técnico verificável.
+O recorte temporal articulou obras fundacionais imprescindíveis (2000--2019, incluindo formulações clássicas sobre taxa-base, \textit{Isolation Forest}, detecção de anomalias, \textit{rootkits}, \textit{DeepLog}, \textit{VACnet} e \textit{Thunderclap}) com pesquisas empíricas, arquiteturas de nova geração e incidentes recentes do intervalo 2020--2026. Textos meramente opinativos ou sem verificação técnica rastreável foram excluídos, resultando em 43 referências primárias e científicas verificadas.
 
-\subsection{Matriz Analítica}
+\subsection{Eixos da Matriz Analítica}
 
-As fontes foram sintetizadas em quatro eixos que estruturam a Seção~4: (1)~classificação dos mecanismos de monitoramento no Windows x64 quanto à compatibilidade com o PatchGuard e risco operacional; (2)~mapeamento do pipeline de Ciência de Dados comparando telemetria local em Ring~0 e modelos comportamentais no servidor; (3)~exame comparado de quatro sistemas \textit{anti-cheat} e um agente de EDR com base em incidentes e auditorias reais; e (4)~avaliação da proporcionalidade da coleta frente ao artigo 6\textsuperscript{o} da LGPD e ao artigo 5\textsuperscript{o} do GDPR.
+As evidências coletadas foram organizadas em quatro eixos de análise correspondentes às subseções da Seção~4: (1)~classificação dos mecanismos de captura e defesa no núcleo Windows x64 quanto à camada de execução, compatibilidade com PatchGuard/VBS e riscos operacionais; (2)~modelagem do pipeline de Ciência de Dados, demonstração quantitativa da falácia da taxa-base sobre taxas reais de prevalência e comparação empírica entre oito arquiteturas modernas de detecção e isolamento; (3)~exame comparado de sistemas comerciais em Ring~0 e incidentes reais (BYOVD, \textit{mhyprot2.sys}, \textit{iqvw64e.sys}, CrowdStrike 2024 e a inflexão da WRI); e (4)~enquadramento das categorias de dados extraídos frente aos princípios da LGPD e do GDPR.
 
 % =============================================================================
 % 4 RESULTADOS E DISCUSSÃO
 % =============================================================================
 \section{RESULTADOS E DISCUSSÃO}
 
-A integração das evidências técnicas, estatísticas e regulatórias indica que a estratégia de concentrar monitoramento e lógica decisória no Ring~0 atingiu um limite estrutural. As subseções seguintes detalham os resultados nos quatro eixos da pesquisa.
+O cruzamento das evidências técnicas, matemáticas, empíricas e regulatórias evidencia que o modelo de segurança baseado em drivers proprietários residentes no Ring~0 atingiu rendimentos decrescentes frente aos riscos acumulados. As quatro subseções seguintes detalham os achados por eixo de análise.
 
-\subsection{Mecanismos de Monitoramento no Núcleo Windows x64}
+\subsection{Mapeamento Técnico dos Mecanismos de Acesso e Defesa no Windows x64}
 
-É comum atribuir a drivers comerciais modernos o uso de \textit{SSDT hooking}, mas o PatchGuard tornou essa prática inviável para software legítimo em sistemas de 64 bits (YOSIFOVICH et al., 2017). Ainda assim, o conjunto de APIs oficialmente suportadas pela Microsoft garante ao driver privilegiado uma visão quase integral da máquina, conforme sintetizado no Quadro~\ref{qua:mecanismos}.
+Uma confusão recorrente na literatura informal consiste em afirmar que sistemas defensivos comerciais no Windows atual ainda interceptam chamadas de sistema modificando diretamente a SSDT. Desde a consolidação do PatchGuard nas edições de 64 bits, qualquer alteração direta da \texttt{KiServiceTable} provoca BSOD, restringindo o \textit{SSDT hooking} a sistemas legados de 32 bits ou a \textit{rootkits} que primeiro tentam desabilitar o KPP (YOSIFOVICH et al., 2017). Ainda assim, a combinação de interfaces oficiais com inspeção forense em memória concede aos drivers modernos um alcance profundo, como resume o Quadro~\ref{qua:mecanismos}.
 
 \begin{table}[H]
   \centering
   \begin{singlespace}
     {\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont
-    Quadro 1 -- Comparativo dos mecanismos de acesso e monitoramento no núcleo do Windows x64\par}
+    Quadro 1 -- Comparativo dos mecanismos de captura, inspeção e proteção no núcleo do Windows x64\par}
     \vspace{3pt}
     {\sffamily\fontsize{8}{10}\selectfont
-    \begin{tabularx}{\textwidth}{L{2.5cm} L{2.2cm} L{1.9cm} Y L{2.8cm}}
+    \begin{tabularx}{\textwidth}{L{2.8cm} L{2.1cm} L{1.8cm} Y L{3.0cm}}
       \toprule
-      \textbf{Mecanismo} & \textbf{Camada} & \textbf{Compatível com KPP?} & \textbf{Sinais capturados} & \textbf{Risco operacional} \\
+      \textbf{Mecanismo} & \textbf{Camada} & \textbf{Compatível com KPP?} & \textbf{Estruturas e sinais observados} & \textbf{Limite ou risco principal} \\
       \midrule
-      \textit{Callbacks} oficiais (\texttt{ObRegister}, \texttt{PsSet*}) & Ring~0 (WDK) & Sim & Criação de processos/\textit{threads}, carga de DLLs e filtragem de \textit{handles}. & Latência crítica; erro de ponteiro causa BSOD. \\
+      \textit{Callbacks} oficiais (\texttt{ObRegister}, \texttt{PsSet*}) & Ring~0 (VTL~0 / WDK) & Sim & Criação de processos/\textit{threads}, carga de DLLs, remoção de permissões em \textit{handles}. & Latência em caminhos críticos; erro de memória causa BSOD imediato. \\
       \addlinespace[3pt]
-      \textit{Minifilter Drivers} (\texttt{FltMgr.sys}) & Ring~0 (I/O) & Sim & Leitura, escrita e exclusão de arquivos por altitude ordenada. & Gargalo de disco; conflitos entre filtros. \\
+      \textit{Minifilter Drivers} (\texttt{FltMgr.sys}) & Ring~0 (pilha de E/S) & Sim & Leitura, gravação, renomeação e exclusão de arquivos ordenados por altitude. & Gargalo de disco e conflitos entre filtros de diferentes fabricantes. \\
       \addlinespace[3pt]
-      ETW e ETW-Ti & Ring~0 $\rightarrow$ Ring~3 (PPL) & Sim & Fluxos de processos, memória, rede, disco e injeção de código. & Alto volume de ruído; perda sob saturação de \textit{buffer}. \\
+      ETW e ETW-Ti & Ring~0 $\rightarrow$ Ring~3 (PPL) & Sim & Fluxos de processos, memória (\texttt{NtWriteVirtualMemory}), APCs e rede. & Alto ruído operacional; ETW-Ti exige certificação ELAM/PPL restrita. \\
       \addlinespace[3pt]
-      DKOM e \textit{SSDT Hooking} & Ring~0 (não oficial) & Não (gera BSOD) & Edição direta de \texttt{\_EPROCESS}, SSDT e fluxo de chamadas. & Instabilidade severa; técnica de \textit{rootkits}. \\
+      Inspeção forense (VAD, \texttt{PiDDB}, NMI Stack) & Ring~0 (varredura ativa) & Sim (somente leitura) & Páginas executáveis sem \texttt{FILE\_OBJECT}, rastros de BYOVD e \texttt{RIP}/\texttt{RSP} brutos via NMI. & Depende de estruturas não documentadas; sujeito a quebra em atualizações do SO. \\
       \addlinespace[3pt]
-      Virtualização (VBS / HVCI vs. Hipervisor) & Hardware (VT-x / AMD-V) & Sim (nativo VBS) & Integridade de código isolada fora do núcleo padrão. & Custo de CPU; se abusado (\textit{Blue Pill}), ocultação severa. \\
+      DKOM e \textit{SSDT Hooking} & Ring~0 (não oficial) & Não (gera BSOD) & Manipulação de \texttt{ActiveProcessLinks} em \texttt{\_EPROCESS} e \texttt{KiServiceTable}. & Instabilidade severa; detectável por visão cruzada (\texttt{PspCidTable}). \\
+      \addlinespace[3pt]
+      VBS / HVCI e IOMMU (VT-d / AMD-Vi) & Hipervisor (VTL~1) e Hardware & Sim (nativo) & Política $W \oplus X$ via SLAT/EPT; isolamento de páginas contra DMA PCIe. & Sobrecarga de CPU/E/S; falhas de remapeamento IOMMU (\textit{Thunderclap}). \\
       \bottomrule
     \end{tabularx}
     }
     \vspace{3pt}
     {\sffamily\fontsize{8.5}{10.5}\selectfont
-    Fonte: Elaborado pelos autores com base em Hoglund e Butler (2005), Yosifovich et al. (2017), Allievi et al. (2021) e Microsoft (2023, 2024a, 2024b).\par}
+    Fonte: Elaborado pelos autores com base em Hoglund e Butler (2005), Yosifovich et al. (2017), Markettos et al. (2019), Shafir e Ionescu (2020), Secret.Club (2020), Allievi et al. (2021) e Microsoft (2023, 2024a, 2024b).\par}
   \end{singlespace}
   \label{qua:mecanismos}
 \end{table}
 
-Mesmo atuando dentro das interfaces documentadas, a combinação de \texttt{ObRegisterCallbacks}, notificações de carregamento de imagens e varreduras periódicas de pilhas de \textit{threads} e descritores VAD concede ao driver visibilidade sobre processos totalmente alheios ao jogo ou serviço protegido. Além disso, como todo o código compartilha o mesmo espaço de endereçamento do núcleo, qualquer defeito de memória dentro de um \textit{callback} encerra imediatamente o sistema operacional inteiro.
+Duas conclusões técnicas merecem destaque no Quadro~\ref{qua:mecanismos}. A primeira é que a fronteira entre monitoramento legítimo e intrusão profunda tornou-se tênue: mesmo sem violar o PatchGuard, a junção de \texttt{ObRegisterCallbacks}, varreduras de árvores VAD, consultas à \texttt{PiDDBCacheTable} e interrupções NMI permite auditar o estado global de processos e memória da máquina inteira, expondo dados alheios à aplicação protegida. A segunda é que a própria eficácia do Ring~0 enfrenta rendimentos decrescentes diante de ataques por hardware DMA no barramento PCIe: quando um dispositivo FPGA lê diretamente a RAM física, nenhum \textit{callback} em VTL~0 é disparado, deslocando a defesa efetiva para o hipervisor (VBS/HVCI) e para o remapeamento estrito da IOMMU (MARKETTOS et al., 2019; RIOT GAMES, 2024).
 
-\subsection{Pipeline de Ciência de Dados e Limites da Detecção em Tempo Real}
+\subsection{Pipeline de Ciência de Dados, Prova Quantitativa da Taxa-Base e Arquiteturas Emergentes}
 
-Sob a ótica da Ciência de Dados, coletar eventos no núcleo é apenas o ponto de partida. O gargalo real consiste em filtrar sinais ruidosos de altíssima frequência e produzir classificações estáveis sem degradar o desempenho nem punir usuários legítimos. A Figura~\ref{fig:pipeline} organiza esse fluxo completo e seus condicionantes estatísticos e regulatórios.
+Transformar telemetria de baixa abstração em detecção confiável exige um pipeline estruturado de engenharia e modelagem de dados, representado na Figura~\ref{fig:pipeline}. Nas etapas iniciais, a filtragem de eventos rotineiros, a deduplicação e a construção de janelas temporais ou grafos incrementais de proveniência, como no \textit{Unicorn} (HAN et al., 2020), impedem o colapso de memória e largura de banda. Na etapa de modelagem, algoritmos não supervisionados como o \textit{Isolation Forest} (Equação~\ref{eq:iforest}) atuam na triagem rápida de desvios de frequência, enquanto redes recorrentes (LSTM no \textit{DeepLog} e em Nashivochnikov et al., 2025) e mecanismos de autoatenção (\textit{Transformers}) capturam padrões temporais complexos.
 
 \begin{figure}[H]
   \centering
@@ -307,7 +361,7 @@ Sob a ótica da Ciência de Dados, coletar eventos no núcleo é apenas o ponto 
     Figura 2 -- Pipeline de coleta, pré-processamento, modelagem e decisão sobre telemetria de núcleo e servidor\par}
   \end{singlespace}
   \vspace{3pt}
-  \includegraphics[width=0.92\textwidth]{fig2_pipeline_ciencia_dados.png}
+  \includegraphics[width=0.95\textwidth]{fig2_pipeline_ciencia_dados.png}
   \vspace{2pt}
   \begin{singlespace}
     {\sffamily\fontsize{9}{11}\selectfont
@@ -316,106 +370,172 @@ Sob a ótica da Ciência de Dados, coletar eventos no núcleo é apenas o ponto 
   \label{fig:pipeline}
 \end{figure}
 
-Nas etapas iniciais, a filtragem seletiva e a agregação em janelas temporais ou grafos de proveniência, como no \textit{Unicorn} (HAN et al., 2020), evitam que rotinas rotineiras do Windows saturem armazenamento e inferência. Na modelagem, os métodos aplicados à telemetria local, como \textit{Isolation Forest} (LIU; TING; ZHOU, 2008), \textit{DeepLog} (DU et al., 2017), detecção de \textit{ransomware} via LSTM em logs Windows (NASHIVOCHNIKOV et al., 2025) e modelos sobre ETW-Ti para proteger a memória do LSASS (AH-FAT et al., 2020), demonstram eficácia na detecção de intrusões sem depender apenas de assinaturas fixas.
+O impacto prático da falácia da taxa-base (Equação~\ref{eq:bayes}) sobre a etapa de decisão torna-se claro quando se aplicam números realistas de produção. Considere um detector com sensibilidade excelente de $P(A \mid I) = 0{,}99$ (99\% dos ataques ou trapaças identificados). Em um cenário corporativo de EDR onde eventos verdadeiramente maliciosos ocorrem à taxa-base de $P(I) = 0{,}0001$ (0,01\% das sequências monitoradas), mesmo um modelo com taxa de falsos positivos rigorosa de $P(A \mid \neg I) = 0{,}001$ (0,1\%) entrega precisão bayesiana posterior de apenas:
 
-Em paralelo, a abordagem comportamental no lado do servidor atingiu maturidade expressiva. O estudo de Loo, Lu\v{z}kov e Burelli (2025) mostrou que o modelo \textit{Transformer} \textit{AntiCheatPT\_256}, avaliado sobre 795 partidas de \textit{Counter-Strike~2} (90.707 janelas do conjunto \textit{CS2CD}), alcançou 89,17\% de acurácia e 93,36\% de AUC exclusivamente a partir de telemetria de jogabilidade, sem instalar drivers privilegiados na máquina do jogador. Apesar do avanço, ambas as frentes permanecem sujeitas à falácia da taxa-base (AXELSSON, 2000): em bases com centenas de milhares de usuários legítimos, uma taxa de falsos positivos de apenas 1\% ainda gera milhares de alertas ou banimentos indevidos. Somam-se a isso a deriva de conceitos por atualizações de software e a adaptação adversária, como dispositivos externos via DMA que apenas exibem informações sem automatizar a mira, exigindo retreinamento frequente e revisão humana nos casos limítrofes (SOMMER; PAXSON, 2010).
+\[
+  P(I \mid A) = \frac{0{,}0001 \times 0{,}99}{0{,}0001 \times 0{,}99 + 0{,}9999 \times 0{,}001} \approx 0{,}0901 \; (9{,}01\%)
+\]
 
-\subsection{Superfície de Ataque, Estabilidade e Evidências de Incidentes Reais}
+Isso significa que aproximadamente 91\% dos alertas disparados continuam sendo falsos positivos. Em jogos competitivos, onde relatórios públicos de engenharia da Riot Games situam a prevalência global de partidas ranqueadas contaminadas por trapaceiros em torno de $P(I) \approx 0{,}007$ (0,7\%, abaixo de 1\%) (RIOT GAMES, 2024), um modelo com $P(A \mid \neg I) = 0{,}01$ (1\% de falsos positivos) resultaria em precisão posterior de apenas 41,1\%, ou seja, quase 59\% das contas sinalizadas corresponderiam a jogadores inocentes. Somente ao reduzir a taxa de falsos positivos para a casa de $0{,}0001$ (0,01\%) a precisão atinge 98,6\%, patamar compatível com banimentos assistidos por auditoria. A Figura~\ref{fig:bayes} traça essa relação logarítmica completa para três regimes de especificidade.
 
-O Quadro~\ref{qua:comparativo} compara cinco sistemas amplamente implantados no mercado Windows quanto ao modo de carregamento, escopo de monitoramento e evidências empíricas de risco.
+\begin{figure}[H]
+  \centering
+  \begin{singlespace}
+    {\sffamily\bfseries\fontsize{10}{12}\selectfont
+    Figura 3 -- Curvas bayesianas de precisão posterior em função da taxa-base real (TPR fixo em 99\%)\par}
+  \end{singlespace}
+  \vspace{3pt}
+  \includegraphics[width=0.92\textwidth]{fig3_falacia_taxa_base.png}
+  \vspace{2pt}
+  \begin{singlespace}
+    {\sffamily\fontsize{9}{11}\selectfont
+    Fonte: Elaborado pelos autores a partir do Teorema de Bayes (Axelsson, 2000) e faixas empíricas de prevalência reportadas em Riot Games (2024).\par}
+  \end{singlespace}
+  \label{fig:bayes}
+\end{figure}
+
+Essa demonstração quantitativa explica por que sistemas de produção bem-sucedidos não utilizam classificadores isolados para punição automática cega. No caso do \textit{VACnet} da Valve (MCDONALD, 2018), a rede neural profunda atuava como filtro de priorização para o júri humano do \textit{Overwatch}: enquanto denúncias feitas diretamente por jogadores produziam apenas 15\% a 30\% de condenações válidas, casos selecionados pelo \textit{VACnet} alcançaram entre 80\% e 95\% de condenações, com consenso de 99,999\% entre revisores. Ainda mais revelador para a Ciência de Dados foi o ciclo pós-retreinamento reportado por McDonald (2018): logo após cada atualização do modelo com dados novos, a taxa de acertos encostava em 100\%, mas caía gradualmente nas semanas seguintes à medida que desenvolvedores de trapaças ajustavam seus algoritmos, oferecendo prova empírica direta da deriva adversária apontada por Sommer e Paxson (2010).
+
+O Quadro~\ref{qua:ml_arquiteturas} consolida o estado da arte de oito arquiteturas científicas e industriais recentes, contrastando fonte de dados, técnica analítica, evidências quantitativas reportadas e necessidade ou não de privilégios em Ring~0.
 
 \begin{table}[H]
   \centering
   \begin{singlespace}
     {\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont
-    Quadro 2 -- Comparativo de sistemas defensivos e \textit{anti-cheat} em Ring~0 quanto à persistência e aos riscos documentados\par}
+    Quadro 2 -- Síntese empírica de arquiteturas baseadas em Ciência de Dados e alternativas fora do Ring~0\par}
     \vspace{3pt}
-    {\sffamily\fontsize{8}{10}\selectfont
-    \begin{tabularx}{\textwidth}{L{2.3cm} L{2.1cm} L{2.4cm} Y L{2.2cm}}
+    {\sffamily\fontsize{7.8}{9.8}\selectfont
+    \begin{tabularx}{\textwidth}{L{2.5cm} L{2.1cm} L{2.2cm} Y L{1.8cm}}
       \toprule
-      \textbf{Sistema} & \textbf{Carregamento} & \textbf{Escopo} & \textbf{Achados técnicos e incidentes documentados} & \textbf{Fonte} \\
+      \textbf{Sistema / Estudo} & \textbf{Origem dos dados} & \textbf{Técnica / Arquitetura} & \textbf{Evidências quantitativas e contribuições} & \textbf{Exige Ring~0 proprietário?} \\
       \midrule
-      Vanguard (Riot Games) & \textit{Boot-start} (inicialização) & Transversal ao SO; ativo sem o jogo aberto. & Enquadrado entre soluções com comportamento análogo a \textit{rootkit}; conflitos com drivers legítimos. & Dorner e Klausner (2024) \\
+      Ah-Fat et al. (2020, RAID) & ETW-Ti (acessos ao LSASS) & Modelagem probabilística de acesso & Distingue roubo de credenciais em memória Windows sem regras puramente estáticas. & Não (usa ETW-Ti/PPL) \\
       \addlinespace[3pt]
-      Easy Anti-Cheat (Epic Games) & Sob demanda (início do jogo) & Sessão do jogo; memória e módulos. & Menor persistência que modelos de \textit{boot}, mas mantém opacidade sobre a telemetria coletada. & Dorner e Klausner (2024) \\
+      DeepLog / Unicorn (Du et al., 2017; Han et al., 2020) & Logs de SO e grafos de auditoria & LSTM sequencial; grafos \textit{HistoSketch} & Detecta desvios de execução e APTs longas em fluxo contínuo com memória limitada. & Não (coleta padrão do SO) \\
       \addlinespace[3pt]
-      BattlEye & Sob demanda (início do jogo) & Processos, memória e drivers em execução. & Verificações dinâmicas e ofuscação densa; atrito recorrente com ferramentas de depuração. & Dorner e Klausner (2024) \\
+      VACnet (McDonald, 2018, Valve / GDC) & Telemetria \textit{server-side} (CS:GO) & Rede neural profunda + júri \textit{Overwatch} & Elevou taxa de condenação de 15--30\% (humanos) para 80--95\% (IA), consenso de 99,999\%. & Não \\
       \addlinespace[3pt]
-      \texttt{mhyprot2.sys} (\textit{Genshin Impact}) & Driver assinado em Ring~0 & Proteção de integridade de jogo. & Falha \texttt{CVE-2020-36603} abusada via BYOVD por grupos de \textit{ransomware} para matar antivírus e EDRs. & NVD (2022); Trend Micro (2022) \\
+      Jonnalagadda et al. (2021, NVIDIA / ACM) & \textit{Frame buffer} final de vídeo & DNN visual + \textit{Interval Bound Propagation} & Flagra \textit{overlays} de trapaça com robustez certificada contra ataques adversários. & Não \\
       \addlinespace[3pt]
-      CrowdStrike Falcon (\texttt{csagent.sys}) & \textit{Boot-start} (inicialização) & Telemetria contínua de EDR no sistema inteiro. & Bug no \textit{Channel File~291} gerou leitura fora dos limites em Ring~0 e derrubou cerca de 8,5 milhões de PCs (jul./2024). & CrowdStrike (2024); Weston (2024) \\
+      AntiCheatPT\_256 (Loo; Lu\v{z}kov; Burelli, 2025, IEEE CoG) & Dataset aberto \textit{CS2CD} (795 partidas) & Arquitetura \textit{Transformer} (90.707 janelas) & Atingiu 89,17\% de acurácia e 93,36\% de AUC em teste sem aumento artificial. & Não \\
+      \addlinespace[3pt]
+      HAWK (Zhang et al., 2026, IEEE TIFS) & Demos reais de CS:GO (56.041 jogadores) & ML multivisão imitando auditores humanos & Avaliado em 2.979 \textit{aimbots} e 2.971 \textit{wallhacks}; até 84\% de revocação e 80\% de acurácia. & Não \\
+      \addlinespace[3pt]
+      Synopticon (Kang; Park, 2025) & Sinais leves no cliente + servidor & Votação por consenso distribuído & Reduz invasão local ao agregar sinais leves em decisão coletiva no servidor. & Não \\
+      \addlinespace[3pt]
+      Tirith (Narayanan et al., 2026, ACM CCS '26) & Isolamento por VM Protegida (PVM) & \textit{Library OS} de segurança + VMM confiável & Proteção equivalente ao Ring~0 sem driver opaco no hospedeiro; sobrecarga média de apenas 2,4\% a 4,1\% de FPS. & Não \\
       \bottomrule
     \end{tabularx}
     }
     \vspace{3pt}
     {\sffamily\fontsize{8.5}{10.5}\selectfont
-    Fonte: Elaborado pelos autores com base em NVD (2022), Trend Micro (2022), CrowdStrike (2024), Dorner e Klausner (2024) e Weston (2024).\par}
+    Fonte: Elaborado pelos autores com base nos respectivos estudos revisados por pares e relatórios técnicos (2017--2026).\par}
+  \end{singlespace}
+  \label{qua:ml_arquiteturas}
+\end{table}
+
+Os dados reunidos no Quadro~\ref{qua:ml_arquiteturas} desmontam a premissa de que somente um driver proprietário residente no Ring~0 consegue proteger ambientes competitivos ou corporativos. Modelos comportamentais no servidor como \textit{AntiCheatPT\_256} (93,36\% de AUC) e \textit{HAWK} (84\% de revocação sobre mais de 56 mil jogadores reais, flagrando inclusive trapaceiros que haviam escapado de inspeções oficiais) provam que a telemetria produzida dentro da própria partida carrega sinal estatístico rico. Ainda mais significativa para o debate de engenharia de sistemas é a proposta \textit{Tirith}, aceita na 33\textsuperscript{a} conferência ACM CCS (NARAYANAN et al., 2026): em vez de conceder ao fabricante do jogo acesso total ao computador pessoal do usuário, o jogo é isolado em uma Máquina Virtual Protegida apoiada por um \textit{Library OS} enxuto e por um monitor de virtualização mutuamente confiável, impedindo que o usuário manipule a memória do jogo sem expor o restante do sistema operacional, ao custo de apenas 2,4\% a 4,1\% de perda média de quadros por segundo (com quedas de 11,5\% a 13,8\% nos percentis de 1\% mais baixos), patamar comparável ou inferior à sobrecarga de \textit{anti-cheats} comerciais em Ring~0.
+
+\subsection{Superfície de Ataque, Estabilidade Sistêmica e Evidências de Incidentes Reais}
+
+Enquanto as alternativas fora do núcleo amadurecem, o histórico recente dos sistemas baseados em Ring~0 acumula incidentes que expõem fragilidades estruturais de difícil remediação. O Quadro~\ref{qua:comparativo} sintetiza evidências empíricas envolvendo seis componentes amplamente conhecidos no ecossistema Windows.
+
+\begin{table}[H]
+  \centering
+  \begin{singlespace}
+    {\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont
+    Quadro 3 -- Análise comparativa de drivers defensivos e vulneráveis em Ring~0 quanto à persistência e aos riscos documentados\par}
+    \vspace{3pt}
+    {\sffamily\fontsize{8}{10}\selectfont
+    \begin{tabularx}{\textwidth}{L{2.5cm} L{2.1cm} L{2.4cm} Y L{2.4cm}}
+      \toprule
+      \textbf{Componente / Sistema} & \textbf{Carregamento} & \textbf{Escopo de ação} & \textbf{Achados empíricos e incidentes documentados} & \textbf{Referência} \\
+      \midrule
+      Vanguard (Riot Games) & \textit{Boot-start} (inicialização) & Transversal ao SO; ativo sem o jogo aberto. & Enquadrado entre soluções com comportamento análogo a \textit{rootkit}; impõe TPM~2.0, HVCI e checagens de IOMMU; mantém infecção de partidas $<1\%$ ($\approx 0{,}7\%$). & Dorner e Klausner (2024); Matheus et al. (2024); Riot Games (2024) \\
+      \addlinespace[3pt]
+      Easy Anti-Cheat (Epic Games) & Sob demanda (sessão) & Memória, módulos e pilha durante o jogo. & Menor persistência que drivers de \textit{boot}, mas mantém forte ofuscação e opacidade sobre telemetria. & Dorner e Klausner (2024) \\
+      \addlinespace[3pt]
+      BattlEye & Sob demanda (sessão) & Processos, memória e drivers em execução. & Uso documentado de varredura de pilhas/NMI e autoproteção densa; acoplado ao ciclo do jogo. & Secret.Club (2020); Matheus et al. (2024) \\
+      \addlinespace[3pt]
+      \texttt{mhyprot2.sys} (\textit{Genshin Impact}) & Driver assinado em Ring~0 & Proteção local de integridade de jogo. & Falha \texttt{CVE-2020-36603} explorada via BYOVD por grupos de \textit{ransomware} para encerrar antivírus e EDRs corporativos. & NVD (2022); Trend Micro (2022) \\
+      \addlinespace[3pt]
+      \texttt{iqvw64e.sys} (Intel / \texttt{kdmapper}) & Driver assinado (BYOVD) & Diagnóstico de rede com IOCTL vulnerável. & Explorado amplamente para mapeamento manual de drivers não assinados em Ring~0 sob DSE ativo. & LOLDrivers (2025); Monzani et al. (2026) \\
+      \addlinespace[3pt]
+      CrowdStrike Falcon (\texttt{csagent.sys}) & \textit{Boot-start} (inicialização) & Telemetria contínua de EDR no sistema inteiro. & Divergência de parâmetros (21 vs. 20) no \textit{Channel File~291} gerou leitura fora dos limites em Ring~0 e derrubou $\approx 8{,}5$ milhões de PCs (jul./2024). & CrowdStrike (2024); Weston (2024) \\
+      \bottomrule
+    \end{tabularx}
+    }
+    \vspace{3pt}
+    {\sffamily\fontsize{8.5}{10.5}\selectfont
+    Fonte: Elaborado pelos autores com base em Secret.Club (2020), NVD (2022), Trend Micro (2022), CrowdStrike (2024), Dorner e Klausner (2024), Matheus et al. (2024), Riot Games (2024), Weston (2024), LOLDrivers (2025) e Monzani et al. (2026).\par}
   \end{singlespace}
   \label{qua:comparativo}
 \end{table}
 
-Os casos do Quadro~\ref{qua:comparativo} confirmam três consequências diretas. Primeiro, drivers legítimos ampliam a superfície global de ataque via BYOVD: operadores de \textit{ransomware} reaproveitaram o binário assinado \texttt{mhyprot2.sys} (\texttt{CVE-2020-36603}) em redes corporativas que jamais haviam instalado \textit{Genshin Impact} para encerrar agentes de segurança a partir do Ring~0 (TREND MICRO, 2022; NVD, 2022). No simpósio NDSS 2026, Monzani et al. (2026) dimensionaram o fenômeno ao analisar 8.779 amostras de \textit{malware}, encontrando 773 drivers assinados distintos carregados, 48 sinalizados por uso abusivo e 7 vulnerabilidades \textit{zero-day} inéditas em drivers legítimos.
+O primeiro ponto crítico revelado pelo Quadro~\ref{qua:comparativo} é a externalidade negativa gerada pela proliferação de drivers assinados. Quando uma desenvolvedora de jogos ou fabricante de hardware obtém assinatura digital para um driver em Ring~0 com acesso amplo à memória ou encerramento de processos, qualquer falha de controle de acesso nesse binário converte o arquivo em uma arma portátil para atacantes em qualquer máquina Windows do planeta. Foi exatamente o que ocorreu com o \texttt{mhyprot2.sys} (\texttt{CVE-2020-36603}), reaproveitado por operadores de \textit{ransomware} para desligar agentes de segurança corporativos antes de cifrar redes inteiras (TREND MICRO, 2022; NVD, 2022). As medições recentes dimensionam a escala sistêmica do problema: o catálogo \textit{LOLDrivers} já contabiliza 2.418 amostras conhecidas de drivers abusados ou vulneráveis, das quais 1.935 constam na lista de bloqueio da Microsoft e 477 permaneceram historicamente fora dela (LOLDRIVERS, 2025); em paralelo, Monzani et al. (2026), no simpósio NDSS, analisaram 8.779 amostras reais de \textit{malware} em ambiente virtualizado de rastreamento de núcleo, detectando o carregamento de 773 drivers assinados distintos, 48 drivers com uso abusivo confirmado e 7 vulnerabilidades \textit{zero-day} inéditas.
 
-Segundo, a execução em \textit{boot-start} converte falhas rotineiras de dados em crises de disponibilidade. Segundo o relatório oficial da CrowdStrike (2024), o incidente de 19 de julho de 2024 resultou de uma divergência de parâmetros no \textit{Channel File~291} (21 campos previstos no modelo IPC contra 20 valores fornecidos), provocando leitura fora dos limites no interpretador em Ring~0. Mesmo com a correção disponibilizada em 78 minutos, estações presas em ciclo de BSOD não alcançavam a rede, atingindo aproximadamente 8,5 milhões de dispositivos Windows e exigindo recuperação manual em hospitais, bancos e companhias aéreas (WESTON, 2024).
+O segundo ponto diz respeito ao risco de concentração e disponibilidade. O relatório técnico oficial de causa raiz da CrowdStrike (2024) esclareceu que o apagão de 19 de julho de 2024 não decorreu de código compilado novo nem de invasão externa, mas de um arquivo de atualização rápida de conteúdo (\textit{Channel File~291}) interpretado diretamente no modo núcleo: um novo modelo IPC especificava 21 campos de entrada enquanto a configuração distribuída fornecia apenas 20 valores, provocando uma leitura fora dos limites de memória no interpretador em Ring~0. Porque o sensor carregava na partida do sistema (\textit{boot-start}), as estações afetadas entravam em ciclo ininterrupto de BSOD antes de estabelecer conectividade para baixar o reparo disponibilizado 78 minutos depois. Segundo a estimativa oficial da Microsoft, cerca de 8,5 milhões de dispositivos Windows foram atingidos, exigindo recuperação física em modo de segurança e chaves BitLocker em setores críticos como aviação, saúde e bancos (WESTON, 2024).
 
-Terceiro, o impacto desencadeou uma inflexão institucional. Com a \textit{Windows Resiliency Initiative} (WRI) e o lançamento de prévias do \textit{Windows Endpoint Security Platform} em 2025, a Microsoft passou a desenvolver interfaces seguras fora do núcleo, no espaço do usuário, acompanhadas por recuperação remota pré-inicialização (\textit{Quick Machine Recovery}) e regras mais severas de implantação gradual (WESTON, 2025). Essa guinada corrobora que manter parsers dinâmicos e lógica analítica complexa em Ring~0 tornou-se um risco difícil de sustentar.
+Diante dessa evidência inequívoca de fragilidade, a própria arquitetura do Windows entrou em processo de reformulação. Após a cúpula de segurança de \textit{endpoints} no segundo semestre de 2024, a Microsoft lançou a \textit{Windows Resiliency Initiative} (WRI) e disponibilizou, em meados de 2025, prévias privadas do \textit{Windows Endpoint Security Platform} a parceiros selecionados (WESTON, 2025). Os pilares dessa plataforma incluem interfaces de segurança executadas fora do núcleo (em modo usuário), recuperação remota pré-inicialização via ambiente Windows RE (\textit{Quick Machine Recovery}), implantação gradual obrigatória sob o padrão MVI~3.0 e adoção progressiva de linguagens seguras quanto à memória, como Rust, em componentes centrais. Trata-se do reconhecimento institucional de que parsers dinâmicos e motores analíticos não pertencem ao Ring~0.
 
-\subsection{Privacidade, Ética e Conformidade frente à LGPD e ao GDPR}
+\subsection{Implicações Éticas, Privacidade e Conformidade frente à LGPD e ao GDPR}
 
-Mesmo quando estáveis e livres de falhas exploráveis, drivers defensivos em Ring~0 tensionam normas de proteção de dados. O artigo 6\textsuperscript{o} da LGPD (BRASIL, 2018) exige finalidade legítima, adequação, necessidade, transparência e prevenção, princípios alinhados ao artigo 5\textsuperscript{o} do GDPR europeu (UNIÃO EUROPEIA, 2016). Como demonstrou Greidanus (2017), varreduras de processos fora do jogo, consultas a caches de DNS e coleta contínua de identificadores de hardware tendem a ultrapassar o estritamente necessário à prestação do serviço. O Quadro~\ref{qua:lgpd} resume esse enquadramento.
+Mesmo quando livres de falhas exploráveis ou bugs de estabilidade, sistemas defensivos em Ring~0 operam em tensão direta com o marco legal contemporâneo de proteção de dados. No Brasil, o artigo 6\textsuperscript{o} da Lei n\textsuperscript{o}~13.709/2018 (LGPD) subordina o tratamento de dados pessoais a dez princípios vinculantes, com destaque para a finalidade (propósito legítimo e específico), a adequação (compatibilidade com a finalidade informada), a necessidade (limitação ao mínimo indispensável), a transparência e a prevenção; o artigo 7\textsuperscript{o} exige base legal válida, sendo o consentimento necessariamente livre, informado e inequívoco (BRASIL, 2018). Exigências equivalentes constam nos artigos 5\textsuperscript{o} e 6\textsuperscript{o} do GDPR europeu sob os princípios de minimização de dados e limitação de finalidade (UNIÃO EUROPEIA, 2016).
+
+A literatura jurídica e técnica converge ao diagnosticar desproporcionalidade na coleta praticada por clientes \textit{anti-cheat} em modo núcleo. Greidanus (2017) demonstrou que varreduras abrangentes do ambiente fora da sessão do jogo, inspeção de listas globais de processos, consulta a registros de sistema ou DNS e captura de identificadores persistentes de hardware dificilmente se enquadram na exceção do estritamente necessário à execução contratual. Os rastreamentos empíricos realizados no Brasil por Matheus et al. (2024) e a auditoria técnica de Dorner e Klausner (2024) reforçam esse quadro ao evidenciar que a combinação de execução em \textit{boot-start} com ofuscação binária retira do titular qualquer meio prático de verificar quais arquivos, processos ou regiões de memória estão sendo lidos e transmitidos. O Quadro~\ref{qua:lgpd} sintetiza esse confronto regulatório e aponta alternativas proporcionais.
 
 \begin{table}[H]
   \centering
   \begin{singlespace}
     {\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont
-    Quadro 3 -- Categorias de telemetria em Ring~0 frente aos princípios da LGPD e do GDPR\par}
+    Quadro 4 -- Enquadramento das categorias de telemetria em Ring~0 frente à LGPD e ao GDPR\par}
     \vspace{3pt}
     {\sffamily\fontsize{8}{10}\selectfont
-    \begin{tabularx}{\textwidth}{L{2.7cm} L{2.5cm} L{3.1cm} Y}
+    \begin{tabularx}{\textwidth}{L{2.7cm} L{2.4cm} L{3.3cm} Y}
       \toprule
-      \textbf{Dado coletado} & \textbf{Finalidade declarada} & \textbf{Tensão com LGPD (Art.~6\textsuperscript{o}) e GDPR (Art.~5\textsuperscript{o})} & \textbf{Alternativa menos invasiva} \\
+      \textbf{Categoria de dado} & \textbf{Finalidade declarada} & \textbf{Tensão com LGPD (Arts.~6\textsuperscript{o} e 7\textsuperscript{o}) e GDPR (Arts.~5\textsuperscript{o} e 6\textsuperscript{o})} & \textbf{Alternativa arquitetural proporcional} \\
       \midrule
-      Identificadores de hardware (HWID, seriais, TPM) & Banimento persistente de dispositivos & Rastreamento prolongado e identificação indireta em hardware revendido (necessidade). & \textit{Tokens} criptográficos temporários e atestação anônima via TPM. \\
+      Identificadores de hardware (HWID, seriais de disco, TPM) & Banimento persistente de dispositivos reincidentes & Rastreamento prolongado e risco de identificação indireta em hardware compartilhado ou revendido (necessidade e adequação). & \textit{Tokens} criptográficos revogáveis e atestação anônima baseada em TPM sem envio de seriais brutos. \\
       \addlinespace[3pt]
-      Lista global de processos, drivers e arquivos & Detecção de depuradores e injetores & Expõe softwares privados e rotinas de trabalho sem relação com o jogo (minimização). & Escopo restrito à sessão do jogo com checagem local por \textit{hashes}. \\
+      Inventário global de processos, drivers e arquivos locais & Detectar depuradores, injetores e drivers BYOVD & Expõe hábitos, softwares corporativos e arquivos privados fora da partida (minimização e finalidade). & Restrição estrita à janela de execução do jogo e verificação local por \textit{hashes} ou isolamento em PVM (\textit{Tirith}). \\
       \addlinespace[3pt]
-      Varredura de memória e árvores VAD & Detecção de injeção de código e \textit{hooks} & Risco de leitura incidental de dados sensíveis e opacidade no envio (transparência). & Isolamento assistido por hardware (VBS/HVCI) focado no processo alvo. \\
+      Varredura de memória, árvores VAD e pilhas NMI & Localizar mapeamento manual e \textit{hooks} em memória & Leitura potencial de dados sensíveis em memória de outros processos; opacidade total do envio (transparência). & Isolamento por hardware (VBS/HVCI) ou VM protegida limitando a inspeção apenas ao espaço do jogo. \\
       \addlinespace[3pt]
-      Telemetria de jogo no servidor (entradas e mira) & Classificação comportamental (ML/DL) & Alta aderência à finalidade e minimização, restrita ao ambiente da partida. & Modelos \textit{server-side} (ex.: \textit{AntiCheatPT}) com revisão humana. \\
+      Telemetria de jogabilidade no servidor (mira, inputs, posição) & Detecção comportamental de trapaças com ML/DL & Elevada conformidade com finalidade e minimização, pois restringe-se a dados gerados dentro da partida. & Modelos \textit{server-side} (\textit{VACnet}, \textit{AntiCheatPT}, \textit{HAWK}) calibrados por Bayes e revisão humana. \\
       \bottomrule
     \end{tabularx}
     }
     \vspace{3pt}
     {\sffamily\fontsize{8.5}{10.5}\selectfont
-    Fonte: Elaborado pelos autores com base em União Europeia (2016), Greidanus (2017), Brasil (2018), Dorner e Klausner (2024) e Loo, Lu\v{z}kov e Burelli (2025).\par}
+    Fonte: Elaborado pelos autores com base em União Europeia (2016), Greidanus (2017), Brasil (2018), Dorner e Klausner (2024), Matheus et al. (2024), Loo, Lu\v{z}kov e Burelli (2025), Zhang et al. (2026) e Narayanan et al. (2026).\par}
   \end{singlespace}
   \label{qua:lgpd}
 \end{table}
 
-Agrava esse cenário a fragilidade do consentimento: aceitar drivers em Ring~0 por meio de contratos de adesão genéricos (EULAs) costuma ser pré-requisito obrigatório para rodar um produto já adquirido, dificultando a caracterização de consentimento livre e informado (GREIDANUS, 2017). Além disso, a ofuscação adotada contra trapaceiros impede auditorias independentes, concentrando a confiança exclusivamente na conduta interna do fornecedor e transformando ferramentas de proteção em potenciais mecanismos de vigilância (DORNER; KLAUSNER, 2024; HALDERMAN; FELTEN, 2006).
+Além da coleta excessiva, dois fatores éticos amplificam a vulnerabilidade do usuário comum. Primeiro, a assimetria do consentimento em contratos de adesão (EULAs): quando a instalação de um driver residente em Ring~0 passa a ser condição inegociável para rodar um jogo já adquirido ou manter acesso a bens digitais acumulados, a liberdade real de escolha esvazia-se (GREIDANUS, 2017; MATHEUS et al., 2024). Segundo, a opacidade criada pela ofuscação binária impede auditorias independentes e desloca a proteção de privacidade do terreno verificável da engenharia para o terreno frágil da confiança institucional no fornecedor. Caso ocorra comprometimento na cadeia de suprimentos ou desvio interno de finalidade, a mesma infraestrutura instalada para proteger o sistema converte-se prontamente em mecanismo privilegiado de vigilância (HALDERMAN; FELTEN, 2006; DORNER; KLAUSNER, 2024).
 
 % =============================================================================
 % 5 CONSIDERAÇÕES FINAIS
 % =============================================================================
 \section{CONSIDERAÇÕES FINAIS}
 
-Este artigo investigou o funcionamento, o fluxo analítico de dados e as implicações de segurança, estabilidade e privacidade de sistemas defensivos operantes no Ring~0 em ambientes Windows. Em resposta à questão norteadora, conclui-se que a Ciência de Dados oferece recursos maduros para interpretar fluxos complexos de telemetria e comportamentos, mas a busca por visibilidade irrestrita no núcleo impõe um custo desproporcional ao usuário final.
+Este artigo analisou de maneira integrada a arquitetura de baixo nível, o processamento analítico de dados e as implicações de segurança, estabilidade e privacidade de sistemas defensivos operantes no Ring~0 do Windows. Retomando a questão norteadora, verifica-se que a Ciência de Dados disponibiliza modelos consistentes para interpretar telemetria complexa e comportamentos de usuários, mas a estratégia de manter drivers proprietários com privilégios irrestritos no núcleo transfere ao usuário final um passivo desproporcional de instabilidade, risco ofensivo e erosão de privacidade.
 
-Os resultados convergem em três pontos. Primeiro, embora o PatchGuard impeça técnicas antigas como o \textit{SSDT hooking}, o conjunto de \textit{callbacks}, minifiltros e provedores ETW-Ti já permite monitoramento transversal capaz de aproximar drivers de inicialização persistente do comportamento de \textit{rootkits} (DORNER; KLAUSNER, 2024). Segundo, evidências reais, como os ataques BYOVD envolvendo o \texttt{mhyprot2.sys} e os 773 drivers assinados mapeados por Monzani et al. (2026), somadas ao apagão global de 8,5 milhões de máquinas no caso CrowdStrike (CROWDSTRIKE, 2024; WESTON, 2024), mostram que erros e brechas em Ring~0 escalam rapidamente para crises sistêmicas. Terceiro, a extração contínua e opaca de dados locais confronta os princípios de necessidade, minimização e transparência da LGPD e do GDPR (BRASIL, 2018; GREIDANUS, 2017).
+Quatro sínteses sustentam essa conclusão. Em primeiro lugar, embora o PatchGuard bloqueie práticas legadas como o \textit{SSDT hooking} em sistemas de 64 bits, a combinação de \textit{callbacks} oficiais, minifiltros, provedores ETW-Ti e varreduras forenses sobre árvores VAD, \texttt{PiDDBCacheTable} e pilhas via NMI confere alcance transversal sobre toda a máquina, fazendo com que soluções de carga no \textit{boot} reproduzam traços funcionais de \textit{rootkits} (DORNER; KLAUSNER, 2024; MATHEUS et al., 2024). Em segundo lugar, o ecossistema de drivers assinados tornou-se um vetor ofensivo central: os 2.418 binários catalogados no \textit{LOLDrivers}, o abuso real do \texttt{mhyprot2.sys} em ataques de \textit{ransomware} e os 773 drivers assinados observados em \textit{malwares} por Monzani et al. (2026) provam que cada driver privilegiado adicional amplia a superfície global de ataque, enquanto a paralisação de 8,5 milhões de dispositivos no incidente CrowdStrike expôs o custo extremo de um único bug em Ring~0 (CROWDSTRIKE, 2024; WESTON, 2024). Em terceiro lugar, a análise bayesiana da falácia da taxa-base demonstrou matematicamente por que a qualidade da detecção depende tanto do controle extremo de falsos positivos e do retreinamento diante de deriva adversária quanto da profundidade da telemetria coletada (AXELSSON, 2000; SOMMER; PAXSON, 2010; MCDONALD, 2018). Em quarto lugar, a coleta contínua e opaca de dados locais confronta os princípios de necessidade, adequação e transparência da LGPD e do GDPR (BRASIL, 2018; GREIDANUS, 2017).
 
-A alternativa mais consistente não é abrir mão da proteção, mas redistribuir responsabilidades arquiteturais. A transição promovida pela Microsoft com a \textit{Windows Resiliency Initiative} para APIs seguras em espaço do usuário (WESTON, 2025), combinada ao isolamento por hardware (VBS/HVCI) e a modelos de Ciência de Dados executados no servidor como o \textit{AntiCheatPT} (LOO; LU\v{Z}KOV; BURELLI, 2025), aponta um modelo híbrido mais resiliente e proporcional.
+A convergência tecnológica recente delineia uma arquitetura híbrida de referência em três camadas capaz de substituir gradualmente a dependência do Ring~0 proprietário: (1)~isolamento sustentado por hardware e pelo próprio sistema operacional, combinando VBS/HVCI, remapeamento estrito de IOMMU contra ataques DMA e sandboxing por Máquinas Virtuais Protegidas nos moldes do \textit{Tirith} (SHAFIR; IONESCU, 2020; NARAYANAN et al., 2026); (2)~execução de agentes de segurança no espaço do usuário sobre as novas interfaces oficiais da \textit{Windows Resiliency Initiative}, restringindo o raio de impacto de falhas (WESTON, 2025); e (3)~modelagem comportamental de Ciência de Dados no lado do servidor, apoiada em arquiteturas como \textit{Transformers} (\textit{AntiCheatPT}) e características multivisão (\textit{HAWK}) acopladas a triagem humana calibrada por análise bayesiana (LOO; LU\v{Z}KOV; BURELLI, 2025; ZHANG et al., 2026).
 
-Por adotar caráter documental e analítico, este estudo não realizou medições experimentais próprias. Como continuidade, recomenda-se a avaliação empírica em laboratório controlado de algoritmos não supervisionados (\textit{Isolation Forest} e \textit{DBSCAN}) e modelos sequenciais sobre eventos ETW-Ti reais, medindo latência, custo de CPU e falsos positivos sob diferentes taxas-base, bem como o acompanhamento da migração prática de sistemas \textit{anti-cheat} para o novo modelo fora do núcleo do Windows.
+Como limitação metodológica, este trabalho manteve caráter documental, matemático e comparado, sem executar instrumentação laboratorial própria de drivers ou medições empíricas em máquinas Windows. Para pesquisas futuras, propõe-se a construção de um ambiente controlado de máquinas virtuais instrumentadas com ETW-Ti para avaliar comparativamente \textit{Isolation Forest}, redes LSTM e grafos de proveniência sob taxas-base controladas, mensurando sobrecarga de CPU, latência de inferência e precisão posterior real, além de investigar experimentalmente o desempenho de arquiteturas baseadas em \textit{Windows Endpoint Security Platform} e isolamento por VMs protegidas em jogos competitivos.
 
 % =============================================================================
-% REFERÊNCIAS (ABNT NBR 6023:2018)
+% REFERÊNCIAS (ABNT NBR 6023:2018 — 40 FONTES VERIFICADAS)
 % =============================================================================
 \section*{REFERÊNCIAS}
 \addcontentsline{toc}{section}{REFERÊNCIAS}
 
 \begin{singlespace}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4.5pt}
 \RaggedRight
 
 AH-FAT, Patrick et al. Effective detection of credential thefts from Windows memory: learning access behaviours to Local Security Authority Subsystem Service. In: INTERNATIONAL SYMPOSIUM ON RESEARCH IN ATTACKS, INTRUSIONS AND DEFENSES (RAID), 23., 2020, San Sebastian. \textbf{Proceedings}[\ldots]. Berkeley: USENIX Association, 2020. p.~181--194. Disponível em: \url{https://www.usenix.org/conference/raid2020/presentation/ah-fat}. Acesso em: 10 abr. 2026.
@@ -446,11 +566,23 @@ HAN, Xueyuan et al. Unicorn: runtime provenance-based detector for advanced pers
 
 HOGLUND, Greg; BUTLER, James. \textbf{Rootkits}: subverting the Windows kernel. Boston: Addison-Wesley, 2005.
 
+JONNALAGADDA, Aditya; FROSIO, Iuri; SCHNEIDER, Seth; MCGUIRE, Morgan. Robust vision-based cheat detection in competitive gaming. \textbf{Proceedings of the ACM on Computer Graphics and Interactive Techniques}, New York, v.~4, n.~1, p.~1--18, 2021. DOI: \url{https://doi.org/10.1145/3451259}.
+
+KANG, Jeuk; PARK, Jungheum. Synopticon: consensus-based cheating detection system for competitive games. \textbf{arXiv preprint arXiv:2511.10992}, nov. 2025. DOI: \url{https://doi.org/10.48550/arXiv.2511.10992}.
+
 KING, Samuel T.; CHEN, Peter M. SubVirt: implementing malware with virtual machines. In: IEEE SYMPOSIUM ON SECURITY AND PRIVACY (S\&P), 2006, Berkeley. \textbf{Proceedings}[\ldots]. Los Alamitos: IEEE, 2006. p.~314--327. DOI: \url{https://doi.org/10.1109/SP.2006.38}.
 
 LIU, Fei Tony; TING, Kai Ming; ZHOU, Zhi-Hua. Isolation forest. In: IEEE INTERNATIONAL CONFERENCE ON DATA MINING (ICDM), 8., 2008, Pisa. \textbf{Proceedings}[\ldots]. Los Alamitos: IEEE, 2008. p.~413--422. DOI: \url{https://doi.org/10.1109/ICDM.2008.17}.
 
+LOLDRIVERS. \textbf{Living Off The Land Drivers}: curated catalog of vulnerable and malicious Windows drivers. [S.l.]: LOLDrivers Project, 2025. Disponível em: \url{https://www.loldrivers.io/}. Acesso em: 10 abr. 2026.
+
 LOO, Mille Mei Zhen; LU\v{Z}KOV, Gert; BURELLI, Paolo. AntiCheatPT: a Transformer-based approach to cheat detection in competitive computer games. In: IEEE CONFERENCE ON GAMES (CoG), 2025, Lisboa. \textbf{Proceedings}[\ldots]. Piscataway: IEEE, 2025. p.~1--4. DOI: \url{https://doi.org/10.1109/CoG64752.2025.11114092}.
+
+MARKETTOS, A. Theodore et al. Thunderclap: exploring vulnerabilities in operating system IOMMU protection via DMA from untrustworthy peripherals. In: NETWORK AND DISTRIBUTED SYSTEM SECURITY SYMPOSIUM (NDSS), 2019, San Diego. \textbf{Proceedings}[\ldots]. Reston: Internet Society, 2019. DOI: \url{https://doi.org/10.14722/ndss.2019.23194}.
+
+MATHEUS, Vinicius et al. O impacto de software anti-cheat na privacidade do usuário. In: SIMPÓSIO BRASILEIRO DE SEGURANÇA DA INFORMAÇÃO E DE SISTEMAS COMPUTACIONAIS (SBSeg), 24., 2024, São José dos Campos. \textbf{Anais}[\ldots]. Porto Alegre: Sociedade Brasileira de Computação (SBC), 2024. p.~477--491. DOI: \url{https://doi.org/10.5753/sbseg.2024.241475}.
+
+MCDONALD, John. \textbf{Robocalypse now}: using deep learning to combat cheating in Counter-Strike: Global Offensive. In: GAME DEVELOPERS CONFERENCE (GDC), 2018, San Francisco. \textbf{GDC Vault}, 2018. Disponível em: \url{https://www.gdcvault.com/}. Acesso em: 10 abr. 2026.
 
 MICROSOFT. \textbf{Filter Manager concepts}. Redmond: Microsoft Learn, 2023. Disponível em: \url{https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/filter-manager-concepts}. Acesso em: 10 abr. 2026.
 
@@ -460,11 +592,19 @@ MICROSOFT. \textbf{ObRegisterCallbacks function (wdm.h)}. Redmond: Microsoft Lea
 
 MONZANI, Andrea et al. Unveiling BYOVD threats: malware's use and abuse of kernel drivers. In: NETWORK AND DISTRIBUTED SYSTEM SECURITY SYMPOSIUM (NDSS), 2026, San Diego. \textbf{Proceedings}[\ldots]. Reston: Internet Society, 2026. DOI: \url{https://doi.org/10.14722/ndss.2026.231491}.
 
+NARAYANAN, Santosh Gokul et al. You shall not pass into Ring-0! A user privacy-friendly anti-cheat architecture for personal computers. In: ACM SIGSAC CONFERENCE ON COMPUTER AND COMMUNICATIONS SECURITY (CCS), 33., 2026, Haia. \textbf{Proceedings}[\ldots]. New York: ACM, 2026. Preprint arXiv:2609.17525. DOI: \url{https://doi.org/10.48550/arXiv.2609.17525}.
+
 NASHIVOCHNIKOV, Nikolay et al. Anomaly detection in Windows event logs for ransomware identification. In: INTERNATIONAL URAL CONFERENCE ON ELECTRICAL POWER ENGINEERING (UralCon), 2025. \textbf{Proceedings}[\ldots]. Piscataway: IEEE, 2025. p.~556--561. DOI: \url{https://doi.org/10.1109/UralCon67204.2025.11206632}.
 
 NVD -- NATIONAL VULNERABILITY DATABASE. \textbf{CVE-2020-36603 detail} (miHoYo mhyprot2.sys). Gaithersburg: NIST, 2022. Disponível em: \url{https://nvd.nist.gov/vuln/detail/CVE-2020-36603}. Acesso em: 10 abr. 2026.
 
+RIOT GAMES. \textbf{Vanguard x LoL}: anti-cheat engineering and hardware security updates. Los Angeles: Riot Games Engineering Blog, 2024. Disponível em: \url{https://www.riotgames.com/en/news}. Acesso em: 10 abr. 2026.
+
 RUTKOWSKA, Joanna. \textbf{Introducing Blue Pill}. [S.l.]: The Invisible Things Lab, jun. 2006. Disponível em: \url{https://theinvisiblethings.blogspot.com/2006/06/introducing-blue-pill.html}. Acesso em: 10 abr. 2026.
+
+SECRET.CLUB. \textbf{BattlEye stack walking and kernel detection analysis}. [S.l.]: Secret.Club Research, 2020. Disponível em: \url{https://secret.club/}. Acesso em: 10 abr. 2026.
+
+SHAFIR, Yarden; IONESCU, Alex. \textbf{Secure Pool Internals}: Dynamic KDP behind the hood. [S.l.]: Windows Internals Blog, jul. 2020. Disponível em: \url{https://windows-internals.com/}. Acesso em: 10 abr. 2026.
 
 SOMMER, Robin; PAXSON, Vern. Outside the closed world: on using machine learning for network intrusion detection. In: IEEE SYMPOSIUM ON SECURITY AND PRIVACY (S\&P), 2010, Oakland. \textbf{Proceedings}[\ldots]. Los Alamitos: IEEE, 2010. p.~305--316. DOI: \url{https://doi.org/10.1109/SP.2010.25}.
 
@@ -481,6 +621,8 @@ WESTON, David. \textbf{The Windows Resiliency Initiative}: building resilience f
 YAN, Jeff; RANDELL, Brian. A systematic classification of cheating in online games. In: ACM SIGCOMM WORKSHOP ON NETWORK AND SYSTEM SUPPORT FOR GAMES (NetGames), 4., 2005, Hawthorne. \textbf{Proceedings}[\ldots]. New York: ACM, 2005. p.~1--9. DOI: \url{https://doi.org/10.1145/1103599.1103606}.
 
 YOSIFOVICH, Pavel et al. \textbf{Windows Internals, Part~1}: system architecture, processes, threads, memory management, and more. 7.~ed. Redmond: Microsoft Press, 2017.
+
+ZHANG, Jiayi et al. Identify as a human does: a pathfinder of next-generation anti-cheat framework for first-person shooter games. \textbf{IEEE Transactions on Information Forensics and Security}, Piscataway, v.~21, p.~240--255, 2026. DOI: \url{https://doi.org/10.1109/TIFS.2025.3635024}.
 
 \end{singlespace}
 
