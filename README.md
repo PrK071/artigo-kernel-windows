@@ -25,8 +25,10 @@ Artigo científico formatado no padrão da **Revista DataPoint** (*eISSN 3086-43
 │   ├── Artigo_Revista_DataPoint_Submissao_DuploCego.docx  # Anonimizado (14 páginas) para submissão inicial
 │   └── Artigo_Revista_DataPoint_Submissao_DuploCego.pdf
 └── apresentacao/
-    ├── Apresentacao_Artigo_Kernel_DataPoint_FATEC.pptx     # 12 slides prontos com notas do apresentador
-    └── Modelo_Reutilizavel_Revista_DataPoint_FATEC.pptx    # Template reutilizável (7 layouts DataPoint/FATEC)
+    ├── Apresentacao_Artigo_Kernel_DataPoint_FATEC.pptx          # 12 slides (tema Revista DataPoint • eISSN 3086-433X)
+    ├── Modelo_Reutilizavel_Revista_DataPoint_FATEC.pptx         # Template reutilizável Revista DataPoint (7 layouts)
+    ├── Apresentacao_Artigo_Kernel_Revista_Conecta_FATEC.pptx    # 12 slides (tema Revista Conecta • ISSN 2675-004X)
+    └── Modelo_Reutilizavel_Revista_Conecta_FATEC.pptx           # Template reutilizável Revista Conecta (7 layouts)
 ```
 
 ## Submissão à Revista DataPoint
