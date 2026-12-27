@@ -26,7 +26,23 @@ As [notas da edição](datapoint-2026/README.md) explicam as mudanças, os cálc
 
 ## Autoria
 
-- **Luiz Gabriel de Andrade Souza** (@PrK071)
-- **Pedro Henrique Teixeira Alves** (@kyl8)
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/PrK071">
+        <img src="https://avatars.githubusercontent.com/u/280399370?v=4" width="80" height="80" alt="Foto de Luiz Gabriel"><br>
+        <strong>Luiz Gabriel de Andrade Souza</strong><br>
+        @PrK071
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/kyl8">
+        <img src="https://avatars.githubusercontent.com/u/127747409?v=4" width="80" height="80" alt="Foto de Pedro Henrique"><br>
+        <strong>Pedro Henrique Teixeira Alves</strong><br>
+        @kyl8
+      </a>
+    </td>
+  </tr>
+</table>
 
 Orientação do Prof. Vagner dos Santos Macedo.
