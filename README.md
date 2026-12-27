@@ -1,48 +1,85 @@
-# Processamento de Dados e Implicações de Segurança em Sistemas de Nível Kernel
+<p align="center">
+  <img src="assets/kernel.svg" width="480" alt="">
+</p>
 
-O que acontece com os dados de quem usa um computador quando um programa de segurança tem acesso ao núcleo do Windows? Este artigo investiga como sistemas de proteção coletam dados, identificam comportamentos suspeitos e tomam decisões. A análise usa casos do Vanguard, do Easy Anti-Cheat e do BattlEye, além de ferramentas de detecção e resposta usadas em empresas.
+<h1 align="center">Processamento de Dados e Implicações <br>de Segurança em Sistemas de Nível&nbsp;Kernel</h1>
 
-O trabalho foi desenvolvido no curso de Ciência de Dados da Fatec Baixada Santista Rubens Lara.
+<p align="center">
+  <strong>Ciência de Dados</strong><br>
+  Fatec Baixada Santista Rubens Lara
+</p>
 
-## Edição revisada para a DataPoint
+<p align="center">
+  <strong>DataPoint 2026</strong> · 15 páginas · <a href="datapoint-2026/apoio/Verificacao_referencias.md">27&nbsp;fontes</a>
+</p>
 
-| Arquivo | Para que serve |
-| --- | --- |
-| [Artigo em PDF](datapoint-2026/Artigo_DataPoint.pdf) | Ler e conferir a versão de 15 páginas. |
-| [Artigo em DOCX](datapoint-2026/Artigo_DataPoint.docx) | Editar o manuscrito e preparar o arquivo para avaliação. |
-| [Artigo em RTF](datapoint-2026/Artigo_DataPoint.rtf) | Abrir o manuscrito em outros editores de texto. |
-| [Conferência das referências](datapoint-2026/apoio/Verificacao_referencias.md) | Consultar as 27 fontes e localizar os trechos usados no artigo. |
+<p align="center">
+  <a href="datapoint-2026/Artigo_DataPoint.pdf"><strong>Ler em PDF</strong></a> &nbsp;·&nbsp;
+  <a href="datapoint-2026/Artigo_DataPoint.docx">DOCX</a> &nbsp;·&nbsp;
+  <a href="datapoint-2026/Artigo_DataPoint.rtf">RTF</a>
+</p>
 
-A revisão acompanha o caminho dos dados desde o registro de um evento até a decisão de emitir um alerta ou bloquear uma ação. O artigo usa estudos publicados para mostrar como a seleção dos dados afeta a detecção, a privacidade e a capacidade de investigar incidentes. Também discute casos em que uma falha no próprio sistema de proteção abriu espaço para um ataque, ampliou privilégios ou interrompeu o funcionamento do computador.
+<h2 align="center">Quando a própria proteção coloca o usuário em risco?</h2>
 
-As [notas da edição](datapoint-2026/README.md) explicam as mudanças, os cálculos e a preparação do manuscrito para a revista.
+<p align="center">
+  Um antivírus pode examinar um arquivo assim que ele chega ao computador. Em 2017, uma falha no antivírus da Microsoft permitia que um invasor executasse código durante essa verificação, antes mesmo que o usuário abrisse o arquivo.
+</p>
 
-## Outras versões e materiais
+<p align="center">
+  Nos jogos, a proteção também pode ter acesso ao núcleo do Windows. Estudamos o Vanguard, o Easy Anti-Cheat e o BattlEye para entender o que esses programas conseguem observar e como isso afeta a privacidade de quem joga.
+</p>
 
-- [Edição aprofundada para a Conecta](docx/Artigo_Completo_Aprofundado_ComAutores.pdf) e [versão para avaliação duplo-cega](docx/Artigo_Completo_Aprofundado_DuploCego.pdf).
-- [Edição anterior da DataPoint](docx/Artigo_Revista_DataPoint_Final_ComAutores.pdf) e [versão para avaliação duplo-cega](docx/Artigo_Revista_DataPoint_Submissao_DuploCego.pdf).
-- [Projeto LaTeX](overleaf/) e [pacote para importar no Overleaf](overleaf/Artigo_Overleaf_Pronto.zip).
-- [Slides e modelos de apresentação](apresentacao/) para as duas revistas.
+<p align="center">
+  Em um dos estudos que reanalisamos, 12 dos 261 casos de teste passaram despercebidos pelo detector. No outro, discutimos quais pistas podem se perder ao filtrar os registros usados para reconstruir um incidente.
+</p>
 
-## Autoria
+<p align="center">
+  <a href="datapoint-2026/README.md">Notas da edição</a> &nbsp;·&nbsp;
+  <a href="datapoint-2026/apoio/tabela1.csv">Tabela 1</a> &nbsp;·&nbsp;
+  <a href="datapoint-2026/apoio/reanalise.py">Cálculos</a>
+</p>
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/PrK071">
-        <img src="https://avatars.githubusercontent.com/u/280399370?v=4" width="80" height="80" alt="Foto de Luiz Gabriel"><br>
+<h2 align="center">Autoria</h2>
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="250">
+        <a href="https://github.com/PrK071">
+          <img src="https://avatars.githubusercontent.com/u/280399370?v=4" width="80" height="80" alt="Foto de Luiz Gabriel">
+        </a><br>
         <strong>Luiz Gabriel de Andrade Souza</strong><br>
-        @PrK071
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/kyl8">
-        <img src="https://avatars.githubusercontent.com/u/127747409?v=4" width="80" height="80" alt="Foto de Pedro Henrique"><br>
+        <a href="https://github.com/PrK071">@PrK071</a>
+      </td>
+      <td align="center" width="250">
+        <a href="https://github.com/kyl8">
+          <img src="https://avatars.githubusercontent.com/u/127747409?v=4" width="80" height="80" alt="Foto de Pedro Henrique">
+        </a><br>
         <strong>Pedro Henrique Teixeira Alves</strong><br>
-        @kyl8
-      </a>
-    </td>
-  </tr>
-</table>
+        <a href="https://github.com/kyl8">@kyl8</a>
+      </td>
+    </tr>
+  </table>
+</div>
 
-Orientação do Prof. Vagner dos Santos Macedo.
+<p align="center">Orientação do Prof. Vagner dos Santos&nbsp;Macedo</p>
+
+<h2 align="center">Outras edições e materiais</h2>
+
+<p align="center">
+  <strong>Conecta</strong><br>
+  <a href="docx/Artigo_Completo_Aprofundado_ComAutores.pdf">Edição aprofundada</a> ·
+  <a href="docx/Artigo_Completo_Aprofundado_DuploCego.pdf">Avaliação duplo-cega</a>
+</p>
+
+<p align="center">
+  <strong>DataPoint</strong><br>
+  <a href="docx/Artigo_Revista_DataPoint_Final_ComAutores.pdf">Edição anterior</a> ·
+  <a href="docx/Artigo_Revista_DataPoint_Submissao_DuploCego.pdf">Avaliação duplo-cega</a>
+</p>
+
+<p align="center">
+  <a href="overleaf/">LaTeX</a> &nbsp;·&nbsp;
+  <a href="overleaf/Artigo_Overleaf_Pronto.zip">Overleaf</a> &nbsp;·&nbsp;
+  <a href="apresentacao/">Apresentações</a>
+</p>
